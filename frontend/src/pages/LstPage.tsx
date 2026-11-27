@@ -31,6 +31,7 @@ export const LstPage: React.FC = () => {
     setShowAOIBoundary,
     zonalStats,
     hotspotStats,
+    dates,
     isLoadingStats,
     backendConnected
   } = useAppStore();
@@ -54,18 +55,19 @@ export const LstPage: React.FC = () => {
     }
   }, [activeLayer, setActiveLayer]);
 
-  const currentIndex = OBSERVATION_DATES.findIndex((d) => d.date === selectedDate);
-  const currentDateObj = OBSERVATION_DATES[currentIndex] || OBSERVATION_DATES[0];
+  const availableDates = dates && dates.length > 0 ? dates : OBSERVATION_DATES;
+  const currentIndex = availableDates.findIndex((d) => d.date === selectedDate);
+  const currentDateObj = availableDates[currentIndex] || availableDates[0];
 
   const handlePrevDate = () => {
     if (currentIndex > 0) {
-      setSelectedDate(OBSERVATION_DATES[currentIndex - 1].date);
+      setSelectedDate(availableDates[currentIndex - 1].date);
     }
   };
 
   const handleNextDate = () => {
-    if (currentIndex < OBSERVATION_DATES.length - 1) {
-      setSelectedDate(OBSERVATION_DATES[currentIndex + 1].date);
+    if (currentIndex >= 0 && currentIndex < availableDates.length - 1) {
+      setSelectedDate(availableDates[currentIndex + 1].date);
     }
   };
 
@@ -194,7 +196,7 @@ export const LstPage: React.FC = () => {
                 className="flex-1 bg-white/[0.06] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold text-[#F5F7FB] focus:outline-none focus:ring-1 focus:ring-[#19D3C5] cursor-pointer shadow-2xs"
                 aria-label="Select observation date"
               >
-                {OBSERVATION_DATES.map((d) => (
+                {availableDates.map((d) => (
                   <option key={d.date} value={d.date} className="bg-[#030611] text-[#F5F7FB]">
                     {d.date} • {d.satellite}
                   </option>
@@ -203,7 +205,7 @@ export const LstPage: React.FC = () => {
 
               <button
                 onClick={handleNextDate}
-                disabled={currentIndex >= OBSERVATION_DATES.length - 1}
+                disabled={currentIndex === -1 || currentIndex >= availableDates.length - 1}
                 className="p-1.5 rounded-lg liquid-glass-chip text-[#8291A8] hover:text-[#F5F7FB] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 title="Next observation"
                 aria-label="Next observation"
@@ -343,9 +345,9 @@ export const LstPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-2 text-xs">
               <StatCard
                 title="Mean LST"
-                value={zonalStats?.mean !== undefined ? zonalStats.mean.toFixed(1) : '43.1'}
-                unit="°C"
-                subtitle="Spatial mean"
+                value={isLoadingStats ? '—' : zonalStats?.mean != null ? zonalStats.mean.toFixed(1) : (backendConnected ? 'No Data' : '43.1')}
+                unit={zonalStats?.mean != null || !backendConnected ? '°C' : ''}
+                subtitle={zonalStats?.mean == null && backendConnected && !isLoadingStats ? `0 valid pixels (${selectedDate})` : 'Spatial mean'}
                 icon={Flame}
                 accentColor="#f97316"
                 isLoading={isLoadingStats}
@@ -353,9 +355,9 @@ export const LstPage: React.FC = () => {
               />
               <StatCard
                 title="Peak LST"
-                value={zonalStats?.max !== undefined ? zonalStats.max.toFixed(1) : '55.4'}
-                unit="°C"
-                subtitle="Radiometric max"
+                value={isLoadingStats ? '—' : zonalStats?.max != null ? zonalStats.max.toFixed(1) : (backendConnected ? 'No Data' : '55.4')}
+                unit={zonalStats?.max != null || !backendConnected ? '°C' : ''}
+                subtitle={zonalStats?.max == null && backendConnected && !isLoadingStats ? 'Unavailable' : 'Radiometric max'}
                 icon={AlertTriangle}
                 accentColor="#ef4444"
                 isLoading={isLoadingStats}
@@ -363,9 +365,15 @@ export const LstPage: React.FC = () => {
               />
               <StatCard
                 title="Min LST"
-                value={zonalStats?.min !== undefined ? zonalStats.min.toFixed(1) : '33.8'}
-                unit="°C"
-                subtitle="Coolest pixel"
+                value={isLoadingStats ? '—' : zonalStats?.min != null ? zonalStats.min.toFixed(1) : (backendConnected ? 'No Data' : '33.8')}
+                unit={zonalStats?.min != null || !backendConnected ? '°C' : ''}
+                subtitle={
+                  zonalStats?.min == null && backendConnected && !isLoadingStats
+                    ? 'Unavailable'
+                    : zonalStats?.min != null && zonalStats.min < 10 && (zonalStats.mean ?? 0) > 25
+                    ? 'Cloud-edge tail'
+                    : 'Coolest pixel'
+                }
                 icon={ShieldCheck}
                 accentColor="#38bdf8"
                 isLoading={isLoadingStats}
@@ -373,15 +381,35 @@ export const LstPage: React.FC = () => {
               />
               <StatCard
                 title="Hotspot Area"
-                value={hotspotStats?.hotspot_area_km2 !== undefined ? hotspotStats.hotspot_area_km2.toFixed(1) : '34.5'}
-                unit="km²"
-                subtitle={hotspotStats?.hotspot_percentage !== undefined ? `${hotspotStats.hotspot_percentage.toFixed(1)}% built` : '24.7% built'}
+                value={isLoadingStats ? '—' : hotspotStats?.hotspot_area_km2 != null ? hotspotStats.hotspot_area_km2.toFixed(1) : (backendConnected ? 'No Data' : '34.5')}
+                unit={hotspotStats?.hotspot_area_km2 != null || !backendConnected ? 'km²' : ''}
+                subtitle={hotspotStats?.hotspot_percentage != null ? `${hotspotStats.hotspot_percentage.toFixed(1)}% built` : (backendConnected && !isLoadingStats ? `Unavailable (${selectedDate})` : '24.7% built')}
                 icon={Flame}
                 accentColor="#eab308"
                 isLoading={isLoadingStats}
                 isError={!backendConnected && !hotspotStats}
               />
             </div>
+
+            {zonalStats && zonalStats.coverage_status && zonalStats.coverage_status !== 'adequate_coverage' && (
+              <div className="p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 text-[10.5px] space-y-1">
+                <div className="flex items-center space-x-1.5 font-bold text-amber-400">
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {zonalStats.coverage_status === 'no_valid_data'
+                      ? `No Valid Pixels (${selectedDate})`
+                      : zonalStats.coverage_status === 'insufficient_coverage'
+                      ? `Low Coverage Warning (${zonalStats.valid_coverage_pct?.toFixed(2)}% valid)`
+                      : `Partial Cloud Coverage (${zonalStats.valid_coverage_pct?.toFixed(1)}% valid)`}
+                  </span>
+                </div>
+                <p className="leading-relaxed text-amber-200/85">
+                  {zonalStats.coverage_status === 'no_valid_data'
+                    ? 'Scene is 100% cloud/NoData masked. No valid LST measurements are available for this date.'
+                    : `Only ${zonalStats.valid_pixels.toLocaleString()} of ${zonalStats.total_pixels.toLocaleString()} grid pixels are valid; reported statistics do not represent the entire city.`}
+                </p>
+              </div>
+            )}
 
             {/* Scientific Notice */}
             <div className="p-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-200 text-[10.5px] space-y-1">

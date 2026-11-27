@@ -1,0 +1,8 @@
+cluster_type,code,pixels,area_km2,percentage,color_hex
+Hotspot 99% (p < 0.01),3,176053,158.45,31.96,#b91c1c
+Hotspot 95% (p < 0.05),2,30037,27.03,5.45,#ef4444
+Hotspot 90% (p < 0.10),1,15328,13.8,2.78,#f97316
+Not Significant,0,150472,135.42,27.32,#94a3b8
+Coldspot 90% (p < 0.10),-1,11398,10.26,2.07,#38bdf8
+Coldspot 95% (p < 0.05),-2,21062,18.96,3.82,#3b82f6
+Coldspot 99% (p < 0.01),-3,146419,131.78,26.58,#1d4ed8

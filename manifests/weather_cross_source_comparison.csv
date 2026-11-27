@@ -1,0 +1,4 @@
+variable,matched_days,mae,rmse,pearson_r,bias_era5_minus_nasa
+Tmax (°C),760,2.01,2.4,0.8091,-1.51
+Tmin (°C),760,0.84,1.1,0.9097,0.05
+Precipitation (mm),760,2.26,5.27,0.4708,0.49

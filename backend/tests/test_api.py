@@ -49,9 +49,12 @@ def test_4_dates_endpoint():
     assert response.status_code == 200
     data = response.json()
     dates = [d["date"] for d in data["dates"]]
-    assert len(dates) == 8
+    assert len(dates) >= 8
     assert "2023-04-01" in dates
     assert "2023-05-27" in dates
+    # Verify historical dates are available in Phase 5
+    assert "2024-09-18" in dates
+    assert "2026-09-08" in dates
 
 def test_5_model_endpoint():
     response = client.get("/api/v1/model")
@@ -289,3 +292,185 @@ def test_14_candidate_mode_tile_serving():
     res_prod = client.get("/api/v1/tiles/lst/2023-04-01/12/2920/1906.png?candidate=false")
     assert res_prod.status_code == 200
     assert len(res_prod.content) > 1000
+
+def test_15_point_query_valid_coordinate():
+    # Mysuru urban core: lat 12.305, lng 76.655
+    res = client.get("/api/v1/query/point?lat=12.305&lng=76.655&date=2023-04-01")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["inside_study_area"] is True
+    assert data["date"] == "2023-04-01"
+    assert "lst" in data["layers"]
+    assert "ndvi" in data["layers"]
+    assert "ndbi" in data["layers"]
+    assert "rf_prob" in data["layers"]
+    assert "rf_class" in data["layers"]
+    assert "persistence" in data["layers"]
+    assert "gi_star" in data["layers"]
+
+    lst_sample = data["layers"]["lst"]
+    assert lst_sample["layer"] == "lst"
+    assert lst_sample["unit"] == "°C"
+    assert lst_sample["valid"] is True
+    assert lst_sample["status"] == "valid"
+    assert 20.0 <= lst_sample["value"] <= 60.0
+    assert isinstance(lst_sample["pixel_row"], int)
+    assert isinstance(lst_sample["pixel_col"], int)
+    assert lst_sample["pixel_center_lng"] is not None
+    assert lst_sample["pixel_center_lat"] is not None
+
+def test_16_point_query_single_layer():
+    res = client.get("/api/v1/query/point?lat=12.305&lng=76.655&date=2023-04-01&layer=lst")
+    assert res.status_code == 200
+    data = res.json()
+    assert len(data["layers"]) == 1
+    assert "lst" in data["layers"]
+    assert data["primary_sample"] is not None
+    assert data["primary_sample"]["layer"] == "lst"
+    assert data["primary_sample"]["unit"] == "°C"
+    assert data["primary_sample"]["valid"] is True
+
+def test_17_point_query_outside_bounds():
+    # Coordinate far outside Mysuru study area: lat 10.0, lng 70.0
+    res = client.get("/api/v1/query/point?lat=10.0&lng=70.0&date=2023-04-01&layer=lst")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["inside_study_area"] is False
+    primary = data["primary_sample"]
+    assert primary is not None
+    assert primary["valid"] is False
+    assert primary["status"] == "out_of_bounds"
+    assert primary["value"] is None
+    assert "outside" in primary["explanation"].lower()
+
+def test_18_point_query_invalid_coordinates():
+    # Invalid latitude > 90
+    res_lat = client.get("/api/v1/query/point?lat=95.0&lng=76.655")
+    assert res_lat.status_code == 422
+
+    # Invalid longitude > 180
+    res_lng = client.get("/api/v1/query/point?lat=12.305&lng=200.0")
+    assert res_lng.status_code == 422
+
+def test_19_point_query_invalid_date():
+    res = client.get("/api/v1/query/point?lat=12.305&lng=76.655&date=2099-01-01")
+    assert res.status_code == 400
+    assert "Invalid date" in res.json()["detail"]
+
+def test_20_point_query_invalid_layer():
+    res = client.get("/api/v1/query/point?lat=12.305&lng=76.655&layer=nonexistent_layer")
+    assert res.status_code == 400
+    assert "Invalid layer" in res.json()["detail"]
+
+def test_21_point_query_correct_units_and_types():
+    res = client.get("/api/v1/query/point?lat=12.305&lng=76.655&date=2023-04-01")
+    assert res.status_code == 200
+    layers = res.json()["layers"]
+
+    # NDVI
+    ndvi = layers["ndvi"]
+    assert ndvi["unit"] == "Index"
+    if ndvi["valid"]:
+        assert -1.0 <= ndvi["value"] <= 1.0
+
+    # NDBI
+    ndbi = layers["ndbi"]
+    assert ndbi["unit"] == "Index"
+    if ndbi["valid"]:
+        assert -1.0 <= ndbi["value"] <= 1.0
+
+    # RF Probability
+    rf_p = layers["rf_prob"]
+    assert rf_p["unit"] == "Probability"
+    if rf_p["valid"]:
+        assert 0.0 <= rf_p["value"] <= 1.0
+
+    # RF Classification
+    rf_c = layers["rf_class"]
+    assert rf_c["unit"] == "Class"
+    if rf_c["valid"]:
+        assert rf_c["value"] in [0, 1]
+
+def test_22_point_query_candidate_and_production_modes():
+    res_cand = client.get("/api/v1/query/point?lat=12.305&lng=76.655&date=2023-04-01&layer=lst&candidate=true")
+    assert res_cand.status_code == 200
+    assert res_cand.json()["primary_sample"]["valid"] is True
+
+    res_prod = client.get("/api/v1/query/point?lat=12.305&lng=76.655&date=2023-04-01&layer=lst&candidate=false")
+    assert res_prod.status_code == 200
+    assert res_prod.json()["primary_sample"]["valid"] is True
+
+def test_23_ward_boundaries_endpoint():
+    res = client.get("/api/v1/boundaries/wards")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["type"] == "FeatureCollection"
+    assert data["ward_count"] == 65
+    assert len(data["features"]) == 65
+    assert 80.0 <= data["total_area_km2"] <= 95.0
+    assert data["dataset_meta"]["licence"] == "ODbL-1.0 (Open Database Licence)"
+
+def test_24_mcc_boundary_endpoint():
+    res = client.get("/api/v1/boundaries/mcc")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["ward_count"] == 65
+    assert 76.59 <= data["west"] <= 76.61
+    assert 12.25 <= data["south"] <= 12.26
+    assert 76.70 <= data["east"] <= 76.72
+    assert 12.35 <= data["north"] <= 12.36
+
+def test_25_point_in_ward_agrahara():
+    res = client.get("/api/v1/boundaries/ward-at-point?lat=12.305&lng=76.655")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["inside_mcc"] is True
+    assert data["ward"]["ward_no"] == "51"
+    assert "agrahara" in data["ward"]["ward_name"].lower()
+
+def test_26_point_in_ward_periurban():
+    res = client.get("/api/v1/boundaries/ward-at-point?lat=12.380&lng=76.650")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["inside_mcc"] is False
+    assert data["ward"] is None
+
+def test_27_ward_65_srirampura():
+    res = client.get("/api/v1/boundaries/wards")
+    assert res.status_code == 200
+    w65 = next((f["properties"] for f in res.json()["features"] if f["properties"]["ward_no"] == "65"), None)
+    assert w65 is not None
+    assert "srirampura" in w65["ward_name"].lower()
+    assert w65["coverage_status"] == "fully_inside"
+    assert w65["pct_in_raster"] == 100.0
+
+def test_28_all_65_wards_covered():
+    res = client.get("/api/v1/boundaries/wards")
+    assert res.status_code == 200
+    covered = sum(1 for f in res.json()["features"] if f["properties"]["coverage_status"] == "fully_inside")
+    assert covered == 65
+
+def test_29_historical_scene_dates_endpoint():
+    res = client.get("/api/v1/dates")
+    assert res.status_code == 200
+    data = res.json()
+    dates = data.get("dates", [])
+    hist_dates = [d for d in dates if d.get("category") == "historical_scene"]
+    assert len(hist_dates) == 25
+
+def test_30_historical_point_query_lst():
+    res = client.get("/api/v1/query/point?lat=12.3000&lng=76.6500&date=2025-02-17&layer=lst")
+    assert res.status_code == 200
+    data = res.json()
+    sample = data["primary_sample"]
+    assert sample["valid"] is True
+    assert sample["unit"] == "°C"
+    assert 20.0 <= sample["value"] <= 60.0
+
+def test_31_historical_point_query_ndvi():
+    res = client.get("/api/v1/query/point?lat=12.3000&lng=76.6500&date=2025-02-17&layer=ndvi")
+    assert res.status_code == 200
+    data = res.json()
+    sample = data["primary_sample"]
+    assert sample["valid"] is True
+    assert -1.0 <= sample["value"] <= 1.0

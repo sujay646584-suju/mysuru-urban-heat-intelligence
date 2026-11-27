@@ -1,0 +1,8 @@
+cluster_type,code,pixels,area_km2,percentage,color_hex,pct_valid_domain,pct_raster_footprint
+Hotspot 99% (p < 0.01),3,176053,153.97,31.97,#b91c1c,31.97,27.81
+Hotspot 95% (p < 0.05),2,30037,26.27,5.45,#ef4444,5.45,4.75
+Hotspot 90% (p < 0.10),1,15328,13.41,2.78,#f97316,2.78,2.42
+Not Significant,0,150472,131.6,27.32,#94a3b8,27.32,23.77
+Coldspot 90% (p < 0.10),-1,11398,9.97,2.07,#38bdf8,2.07,1.8
+Coldspot 95% (p < 0.05),-2,21062,18.42,3.82,#3b82f6,3.82,3.33
+Coldspot 99% (p < 0.01),-3,146419,128.04,26.58,#1d4ed8,26.58,23.13

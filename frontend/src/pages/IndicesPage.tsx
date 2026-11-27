@@ -255,8 +255,8 @@ export const IndicesPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-2">
                 <StatCard
                   title={isNdvi ? "Mean NDVI" : "Mean NDBI"}
-                  value={zonalStats?.mean !== undefined ? zonalStats.mean.toFixed(3) : (isNdvi ? "0.268" : "0.042")}
-                  subtitle={isNdvi ? "Average vegetation canopy" : "Average impervious density"}
+                  value={isLoadingStats ? "—" : zonalStats?.mean != null ? zonalStats.mean.toFixed(3) : (backendConnected ? "No Data" : (isNdvi ? "0.268" : "0.042"))}
+                  subtitle={zonalStats?.mean == null && backendConnected && !isLoadingStats ? `0 valid pixels (${selectedDate})` : (isNdvi ? "Average vegetation canopy" : "Average impervious density")}
                   icon={isNdvi ? Trees : Building2}
                   accentColor={isNdvi ? "#10b981" : "#d97706"}
                   isLoading={isLoadingStats}
@@ -265,8 +265,8 @@ export const IndicesPage: React.FC = () => {
 
                 <StatCard
                   title="Peak Index"
-                  value={zonalStats?.max !== undefined ? zonalStats.max.toFixed(3) : (isNdvi ? "0.742" : "0.485")}
-                  subtitle={isNdvi ? "Maximum dense vegetation" : "Highest built density"}
+                  value={isLoadingStats ? "—" : zonalStats?.max != null ? zonalStats.max.toFixed(3) : (backendConnected ? "No Data" : (isNdvi ? "0.742" : "0.485"))}
+                  subtitle={zonalStats?.max == null && backendConnected && !isLoadingStats ? "Unavailable" : (isNdvi ? "Maximum dense vegetation" : "Highest built density")}
                   icon={Activity}
                   accentColor={isNdvi ? "#059669" : "#b45309"}
                   isLoading={isLoadingStats}
@@ -275,8 +275,8 @@ export const IndicesPage: React.FC = () => {
 
                 <StatCard
                   title="Minimum Index"
-                  value={zonalStats?.min !== undefined ? zonalStats.min.toFixed(3) : (isNdvi ? "-0.150" : "-0.320")}
-                  subtitle={isNdvi ? "Barren or paved surface" : "Pervious/vegetated surface"}
+                  value={isLoadingStats ? "—" : zonalStats?.min != null ? zonalStats.min.toFixed(3) : (backendConnected ? "No Data" : (isNdvi ? "-0.150" : "-0.320"))}
+                  subtitle={zonalStats?.min == null && backendConnected && !isLoadingStats ? "Unavailable" : (isNdvi ? "Barren or paved surface" : "Pervious/vegetated surface")}
                   icon={Layers}
                   accentColor="#8291A8"
                   isLoading={isLoadingStats}
@@ -285,7 +285,7 @@ export const IndicesPage: React.FC = () => {
 
                 <StatCard
                   title="Std Dev"
-                  value={zonalStats?.std !== undefined ? `±${zonalStats.std.toFixed(3)}` : (isNdvi ? "±0.095" : "±0.088")}
+                  value={isLoadingStats ? "—" : zonalStats?.std != null ? `±${zonalStats.std.toFixed(3)}` : (backendConnected ? "No Data" : (isNdvi ? "±0.095" : "±0.088"))}
                   subtitle="Spatial index variability"
                   icon={Binary}
                   accentColor="#8291A8"

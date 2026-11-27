@@ -1,0 +1,1649 @@
+[
+  {
+    "ward_no": 1,
+    "ward_name": "Hebbalu Lakshmikanthanagar",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3700) and elevated land surface temperature (36.80\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0370) with persistent heat hotspot concentration (0.18% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Hebbal Lake",
+        "evidence_basis": "Ward intersects or buffers Hebbal Lake (Adjacent buffer (<2km)). Undetected by optical threshold due to macrophyte weed cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Hebbal Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 2,
+    "ward_name": "Manchegowdanakoppalu",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3114) and elevated land surface temperature (36.87\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0038) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Hebbal Lake",
+        "evidence_basis": "Ward intersects or buffers Hebbal Lake (Adjacent buffer (<2km)). Undetected by optical threshold due to macrophyte weed cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Hebbal Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 3,
+    "ward_name": "Madeshwaranagara Badavane",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2954) and elevated land surface temperature (37.41\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0054) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.6\u00b0C, Rank 13) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 4,
+    "ward_name": "Hebbalu Lokanayakananagar",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3144) and elevated land surface temperature (37.32\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0093) with persistent heat hotspot concentration (0.41% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.52\u00b0C, Rank 15) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 5,
+    "ward_name": "Kumbarakoppalu",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3317) and elevated land surface temperature (37.46\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0031) with persistent heat hotspot concentration (2.77% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.76\u00b0C, Rank 10) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 6,
+    "ward_name": "Gokulam,Brudhavana",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4252) or spatial cold-cluster buffering (21.32% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 7,
+    "ward_name": "Metagali",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4296) or spatial cold-cluster buffering (35.79% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 8,
+    "ward_name": "Bannimantapa Hudco Badavane",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3890) and elevated land surface temperature (37.09\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0460) with persistent heat hotspot concentration (11.08% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3890) or spatial cold-cluster buffering (11.63% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 9,
+    "ward_name": "Kesare",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4210) or spatial cold-cluster buffering (36.28% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 10,
+    "ward_name": "Rajivanagara",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3874) and elevated land surface temperature (36.43\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3874) or spatial cold-cluster buffering (18.33% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 11,
+    "ward_name": "Shanthinagara 1",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3329) and elevated land surface temperature (37.76\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0190) with persistent heat hotspot concentration (10.39% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 44.35\u00b0C, Rank 6) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 12,
+    "ward_name": "Shanthinagara 2",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2740) and elevated land surface temperature (38.50\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0287) with persistent heat hotspot concentration (25.29% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 45.1\u00b0C, Rank 4) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 13,
+    "ward_name": "Udayagiri",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2893) and elevated land surface temperature (37.64\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0037) with persistent heat hotspot concentration (0.43% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 44.01\u00b0C, Rank 8) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 14,
+    "ward_name": "Sathyanagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3332) and elevated land surface temperature (37.19\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0163) with persistent heat hotspot concentration (0.57% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.36\u00b0C, Rank 19) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 15,
+    "ward_name": "Rajendranagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3079) and elevated land surface temperature (37.60\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0083) with persistent heat hotspot concentration (1.93% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.55\u00b0C, Rank 14) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 16,
+    "ward_name": "Subashnagara",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3273) and elevated land surface temperature (36.92\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0166) with persistent heat hotspot concentration (0.14% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 17,
+    "ward_name": "Bannimantapa",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3789) and elevated land surface temperature (37.23\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0337) with persistent heat hotspot concentration (15.08% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3789) or spatial cold-cluster buffering (10.38% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 18,
+    "ward_name": "Yadavagiri",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4558) or spatial cold-cluster buffering (43.48% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 19,
+    "ward_name": "Jayalakshmipuram,V.V.Mohalla",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4847) or spatial cold-cluster buffering (58.95% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 20,
+    "ward_name": "Vijayanagara 1St & 2Nd Stage",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3817) and elevated land surface temperature (36.84\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0486) with persistent heat hotspot concentration (1.49% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 21,
+    "ward_name": "Gangothri Ward",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4912) or spatial cold-cluster buffering (64.95% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Intersects / Contains). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 22,
+    "ward_name": "Padavarahalli_Vontikoppal",
+    "opportunities_count": 4,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3160) and elevated land surface temperature (36.22\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0030) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3160) or spatial cold-cluster buffering (21.09% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 23,
+    "ward_name": "Subbarayanakere",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4611) or spatial cold-cluster buffering (50.56% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 24,
+    "ward_name": "Mandi Mohalla",
+    "opportunities_count": 4,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3399) and elevated land surface temperature (36.99\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0174) with persistent heat hotspot concentration (1.57% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3399) or spatial cold-cluster buffering (10.65% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 25,
+    "ward_name": "Thilaknagara",
+    "opportunities_count": 4,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3474) and elevated land surface temperature (36.99\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0112) with persistent heat hotspot concentration (6.10% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3474) or spatial cold-cluster buffering (13.99% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.38\u00b0C, Rank 17) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 26,
+    "ward_name": "Meenabazaar",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0384) with persistent heat hotspot concentration (4.75% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4069) or spatial cold-cluster buffering (24.96% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 27,
+    "ward_name": "Yeraganahalli",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4306) or spatial cold-cluster buffering (26.08% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 28,
+    "ward_name": "Gandhinagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3026) and elevated land surface temperature (37.71\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0215) with persistent heat hotspot concentration (3.60% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 43.82\u00b0C, Rank 9) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 29,
+    "ward_name": "N R_Mohalla",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2892) and elevated land surface temperature (37.83\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0225) with persistent heat hotspot concentration (12.29% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 44.07\u00b0C, Rank 7) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 30,
+    "ward_name": "Kyathamaranahalli",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3075) and elevated land surface temperature (36.95\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0006) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Adjacent buffer (<2km)). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 31,
+    "ward_name": "K N Pura & Gousianagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2507) and elevated land surface temperature (38.81\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0703) with persistent heat hotspot concentration (38.70% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 45.76\u00b0C, Rank 2) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 32,
+    "ward_name": "Gousianagara Ablock,Usmaniya Block",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2723) and elevated land surface temperature (39.02\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0573) with persistent heat hotspot concentration (43.18% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 45.71\u00b0C, Rank 3) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 33,
+    "ward_name": "Ajizsait Nagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2195) and elevated land surface temperature (39.95\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0957) with persistent heat hotspot concentration (76.62% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 46.3\u00b0C, Rank 1) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 34,
+    "ward_name": "Kalyanagiri",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3339) and elevated land surface temperature (37.95\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0065) with persistent heat hotspot concentration (16.88% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Shaded Pedestrian Corridors & Urban Cool Corridors",
+        "evidence_basis": "Extreme localized peak surface temperatures (P90 LST: 44.99\u00b0C, Rank 5) in dense built core.",
+        "target_priority_location": "High-footfall commercial thoroughfares and transit-adjacent streets.",
+        "required_field_assessment": "Pedestrian footfall counts, road right-of-way widths, and underground utility alignment.",
+        "confidence_level": "Medium (supports active mobility climate adaptation)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 35,
+    "ward_name": "Sathgallai Badavane 1St Stage",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3872) and elevated land surface temperature (36.61\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 36,
+    "ward_name": "Yaraganahalli, Ambedkar Colony",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3713) and elevated land surface temperature (36.77\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0350) with persistent heat hotspot concentration (0.55% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3713) or spatial cold-cluster buffering (10.00% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 37,
+    "ward_name": "Ragavendra Nagara",
+    "opportunities_count": 4,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3446) and elevated land surface temperature (36.30\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0260) with persistent heat hotspot concentration (0.09% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3446) or spatial cold-cluster buffering (15.25% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Adjacent buffer (<2km)). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 38,
+    "ward_name": "Giriyabovipallya",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4307) or spatial cold-cluster buffering (25.38% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Adjacent buffer (<2km)). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 39,
+    "ward_name": "Gathripuram 1St Stage",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4406) or spatial cold-cluster buffering (23.34% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Adjacent buffer (<2km)). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 40,
+    "ward_name": "Lashkar Mohalla",
+    "opportunities_count": 4,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3947) and elevated land surface temperature (35.32\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0497) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3947) or spatial cold-cluster buffering (51.55% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Adjacent buffer (<2km)). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 41,
+    "ward_name": "Devarajamohalla",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2604) and elevated land surface temperature (37.50\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0469) with persistent heat hotspot concentration (1.64% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 42,
+    "ward_name": "K G Koppal",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4196) or spatial cold-cluster buffering (37.73% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 43,
+    "ward_name": "Tk_Layout",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.2696) and elevated land surface temperature (36.95\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0030) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 44,
+    "ward_name": "Janathanagara",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3889) and elevated land surface temperature (36.44\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3889) or spatial cold-cluster buffering (17.11% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 45,
+    "ward_name": "Sharadadevinagara",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4093) or spatial cold-cluster buffering (12.75% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 46,
+    "ward_name": "Dattagalli",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3956) and elevated land surface temperature (36.53\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3956) or spatial cold-cluster buffering (11.98% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Adjacent buffer (<2km)). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 47,
+    "ward_name": "Kuvempu Nagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3764) and elevated land surface temperature (35.54\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3764) or spatial cold-cluster buffering (35.06% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 48,
+    "ward_name": "Jayanagara",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4288) or spatial cold-cluster buffering (33.24% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Adjacent buffer (<2km)). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 49,
+    "ward_name": "Lakshmipuram",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3291) and elevated land surface temperature (36.95\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0112) with persistent heat hotspot concentration (0.47% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 50,
+    "ward_name": "Sunnadakeri",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3049) and elevated land surface temperature (37.15\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: 0.0133) with persistent heat hotspot concentration (1.90% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Kukkarahalli Lake",
+        "evidence_basis": "Ward intersects or buffers Kukkarahalli Lake (Adjacent buffer (<2km)). Clean water surface detected (18.37 ha wet / 17.40 ha dry).",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Kukkarahalli Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 51,
+    "ward_name": "Agrahara",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4399) or spatial cold-cluster buffering (32.14% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 52,
+    "ward_name": "Ittigegudu",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.5222) or spatial cold-cluster buffering (53.19% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Intersects / Contains). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 53,
+    "ward_name": "Kurubarahalli",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3826) and elevated land surface temperature (36.15\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3826) or spatial cold-cluster buffering (15.06% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Karanji Lake",
+        "evidence_basis": "Ward intersects or buffers Karanji Lake (Adjacent buffer (<2km)). Partial detection (3.59 ha dry); wet season weed/hyacinth cover.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Karanji Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 54,
+    "ward_name": "Gunduraonagara",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4520) or spatial cold-cluster buffering (51.27% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 55,
+    "ward_name": "Chamundipuram",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3525) and elevated land surface temperature (36.94\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0261) with persistent heat hotspot concentration (3.10% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3525) or spatial cold-cluster buffering (13.75% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 56,
+    "ward_name": "Krishnamurthipuram",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3751) and elevated land surface temperature (36.49\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0336) with persistent heat hotspot concentration (0.00% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3751) or spatial cold-cluster buffering (14.15% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 57,
+    "ward_name": "Kuvempu Nagara C I T B",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3679) and elevated land surface temperature (35.52\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3679) or spatial cold-cluster buffering (32.55% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Adjacent buffer (<2km)). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 58,
+    "ward_name": "Ramakrishnanagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3628) and elevated land surface temperature (35.78\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3628) or spatial cold-cluster buffering (13.68% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Adjacent buffer (<2km)). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 59,
+    "ward_name": "Kuvempu Nagara M Block",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3441) and elevated land surface temperature (35.74\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3441) or spatial cold-cluster buffering (16.96% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Intersects / Contains). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 60,
+    "ward_name": "Ashokapuram",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0360) with persistent heat hotspot concentration (1.35% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 61,
+    "ward_name": "Vidyaranyapuram",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4964) or spatial cold-cluster buffering (49.21% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 62,
+    "ward_name": "Vishweshwaranagara",
+    "opportunities_count": 1,
+    "opportunities": [
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.4553) or spatial cold-cluster buffering (24.97% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 63,
+    "ward_name": "J P Nagara",
+    "opportunities_count": 2,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3494) and elevated land surface temperature (37.13\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0385) with persistent heat hotspot concentration (1.63% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 64,
+    "ward_name": "Aravindanagara",
+    "opportunities_count": 3,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3971) and elevated land surface temperature (35.45\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3971) or spatial cold-cluster buffering (27.56% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Intersects / Contains). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  },
+  {
+    "ward_no": 65,
+    "ward_name": "Srirampura",
+    "opportunities_count": 4,
+    "opportunities": [
+      {
+        "action_type": "Tree Planting & Canopy Enhancement",
+        "evidence_basis": "Low vegetation index (mean NDVI: 0.3691) and elevated land surface temperature (36.36\u00b0C).",
+        "target_priority_location": "Road medians, institutional compounds, and public vacant spaces.",
+        "required_field_assessment": "Verify ground soil suitability, utility line conflicts, and municipal right-of-way permissions.",
+        "confidence_level": "Medium (exploratory remote-sensing indicator; land-use zoning verification required)."
+      },
+      {
+        "action_type": "Cool Roofs & High-Albedo Building Interventions",
+        "evidence_basis": "High impervious built-up signature (mean NDBI: -0.0467) with persistent heat hotspot concentration (0.30% of ward).",
+        "target_priority_location": "Commercial flat roofs, municipal facilities, and dense industrial roofing.",
+        "required_field_assessment": "Structural roof suitability, private building owner consent, and high-resolution building footprint mapping.",
+        "confidence_level": "High (strong alignment between satellite NDBI and observed thermal persistence)."
+      },
+      {
+        "action_type": "Existing Green Space & Canopy Protection",
+        "evidence_basis": "Substantial vegetative presence (mean NDVI: 0.3691) or spatial cold-cluster buffering (13.99% cold cluster).",
+        "target_priority_location": "Urban parks, mature avenue trees, and educational campus grounds.",
+        "required_field_assessment": "Zoning ordinance protections against infill vegetation loss and tree health audits.",
+        "confidence_level": "High (persistent cooling buffer evident across both wet and dry seasons)."
+      },
+      {
+        "action_type": "Water Body Restoration & Buffer Assessment: Lingambudhi Lake",
+        "evidence_basis": "Ward intersects or buffers Lingambudhi Lake (Adjacent buffer (<2km)). Marginal detection (1.75 ha); weed canopy present.",
+        "target_priority_location": "Shoreline buffer zone and catchment inlets of Lingambudhi Lake.",
+        "required_field_assessment": "In-situ limnological water quality testing, macrophyte/weed clearing feasibility, and wetland buffer demarcation.",
+        "confidence_level": "High (water bodies exhibit observed radiometric cooling buffer of 2.5\u00b0C to 5.7\u00b0C relative to surrounding built surfaces)."
+      }
+    ],
+    "disclaimer": "These evidence-based planning opportunities represent data-driven decision-support candidates derived from multi-temporal satellite observations. They do NOT constitute confirmed municipal government mandates, legal zoning orders, or official MCC budget allocations. Detailed on-site municipal engineering, cadastre verification, and public consultation are required prior to any civic intervention."
+  }
+]

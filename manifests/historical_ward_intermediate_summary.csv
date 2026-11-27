@@ -1,0 +1,66 @@
+ward_no,ward_name,area_km2,raster_area_km2,total_pixels_30m,persistent_hotspot_pixels,persistent_hotspot_km2,persistent_hotspot_pct_ward,moderate_hotspot_pixels,gi_star_99pct_hotspot_pixels,distance_to_imd_station_km,status
+1,Hebbalu Lakshmikanthanagar,1.4682,1.4778,1690,3,0.0026,0.18,40,227,6.99,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+2,Manchegowdanakoppalu,0.7511,0.7398,846,0,0.0,0.0,16,75,6.34,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+3,Madeshwaranagara Badavane,0.7387,0.7485,856,0,0.0,0.0,29,164,5.62,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+4,Hebbalu Lokanayakananagar,0.845,0.8491,971,4,0.0035,0.41,43,252,5.96,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+5,Kumbarakoppalu,0.7237,0.7249,829,23,0.0201,2.77,67,262,5.16,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+6,"Gokulam,Brudhavana",1.9936,1.9894,2275,73,0.0638,3.21,122,164,4.28,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+7,Metagali,1.7064,1.7078,1953,50,0.0437,2.56,135,224,5.11,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+8,Bannimantapa Hudco Badavane,1.8897,1.8941,2166,240,0.2099,11.08,178,579,4.38,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+9,Kesare,1.2175,1.2172,1392,53,0.0463,3.81,104,188,4.29,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+10,Rajivanagara,2.0517,2.0515,2346,51,0.0446,2.17,146,377,4.35,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+11,Shanthinagara 1,0.9507,0.9514,1088,113,0.0988,10.39,120,382,4.71,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+12,Shanthinagara 2,0.4567,0.4565,522,132,0.1154,25.29,154,355,4.11,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+13,Udayagiri,0.6133,0.6148,703,3,0.0026,0.43,342,317,3.62,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+14,Sathyanagara,0.6105,0.6104,698,4,0.0035,0.57,108,100,2.96,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+15,Rajendranagara,0.6374,0.6358,727,14,0.0122,1.93,106,217,3.35,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+16,Subashnagara,0.6417,0.6323,723,1,0.0009,0.14,76,86,3.07,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+17,Bannimantapa,1.5937,1.6003,1830,276,0.2414,15.08,243,615,3.12,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+18,Yadavagiri,2.3294,2.3349,2670,182,0.1592,6.82,143,353,3.1,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+19,"Jayalakshmipuram,V.V.Mohalla",4.0566,4.0438,4624,14,0.0122,0.3,87,215,3.92,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+20,Vijayanagara 1St & 2Nd Stage,2.8592,2.8692,3281,49,0.0428,1.49,108,412,5.84,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+21,Gangothri Ward,3.9042,3.9006,4460,3,0.0026,0.07,12,91,3.68,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+22,Padavarahalli_Vontikoppal,0.4658,0.4644,531,0,0.0,0.0,0,0,3.08,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+23,Subbarayanakere,1.9551,1.9511,2231,13,0.0114,0.58,263,283,1.52,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+24,Mandi Mohalla,0.7266,0.7224,826,13,0.0114,1.57,177,238,1.59,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+25,Thilaknagara,0.5856,0.5877,672,41,0.0359,6.1,156,222,2.21,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+26,Meenabazaar,0.5694,0.5711,653,31,0.0271,4.75,163,217,2.16,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+27,Yeraganahalli,1.2613,1.2611,1442,47,0.0411,3.26,130,187,1.8,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+28,Gandhinagara,0.2889,0.2912,333,12,0.0105,3.6,72,132,2.26,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+29,N R_Mohalla,0.422,0.4198,480,59,0.0516,12.29,141,243,2.6,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+30,Kyathamaranahalli,0.4778,0.4757,544,0,0.0,0.0,34,33,2.88,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+31,K N Pura & Gousianagara,0.2563,0.2554,292,113,0.0988,38.7,107,238,3.46,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+32,"Gousianagara Ablock,Usmaniya Block",0.3439,0.3463,396,171,0.1495,43.18,133,342,3.69,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+33,Ajizsait Nagara,0.2008,0.202,231,177,0.1548,76.62,19,231,3.99,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+34,Kalyanagiri,0.7413,0.7407,847,143,0.1251,16.88,131,390,4.74,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+35,Sathgallai Badavane 1St Stage,1.608,1.6083,1839,63,0.0551,3.43,108,231,4.53,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+36,"Yaraganahalli, Ambedkar Colony",1.2666,1.2681,1450,8,0.007,0.55,128,246,4.68,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+37,Ragavendra Nagara,1.0354,1.0267,1174,1,0.0009,0.09,40,50,3.65,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+38,Giriyabovipallya,0.79,0.7993,914,9,0.0079,0.98,72,113,3.23,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+39,Gathripuram 1St Stage,1.625,1.6223,1855,19,0.0166,1.02,61,42,2.28,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+40,Lashkar Mohalla,1.0137,1.0145,1160,0,0.0,0.0,3,0,0.96,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+41,Devarajamohalla,0.528,0.5317,608,10,0.0087,1.64,198,175,0.88,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+42,K G Koppal,1.6755,1.6783,1919,0,0.0,0.0,69,98,1.96,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+43,Tk_Layout,0.4199,0.4163,476,0,0.0,0.0,0,0,4.15,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+44,Janathanagara,1.1427,1.1501,1315,0,0.0,0.0,6,172,5.05,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+45,Sharadadevinagara,1.7825,1.7833,2039,6,0.0052,0.29,28,123,4.99,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+46,Dattagalli,2.8096,2.8041,3206,13,0.0114,0.41,246,584,5.64,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+47,Kuvempu Nagara,1.1654,1.165,1332,0,0.0,0.0,0,0,3.29,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+48,Jayanagara,1.2486,1.2473,1426,31,0.0271,2.17,78,94,3.34,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+49,Lakshmipuram,0.7404,0.7373,843,4,0.0035,0.47,105,166,1.35,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+50,Sunnadakeri,0.4122,0.4146,474,9,0.0079,1.9,73,61,1.06,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+51,Agrahara,1.9275,1.9294,2206,42,0.0367,1.9,152,169,0.88,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+52,Ittigegudu,7.4256,7.4202,8484,41,0.0359,0.48,346,330,2.31,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+53,Kurubarahalli,1.6299,1.6259,1859,3,0.0026,0.16,41,120,4.0,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+54,Gunduraonagara,1.2765,1.2709,1453,0,0.0,0.0,27,28,2.49,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+55,Chamundipuram,0.6463,0.649,742,23,0.0201,3.1,72,176,1.99,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+56,Krishnamurthipuram,0.8396,0.8405,961,0,0.0,0.0,100,157,2.06,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+57,Kuvempu Nagara C I T B,1.1873,1.1878,1358,0,0.0,0.0,0,0,3.46,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+58,Ramakrishnanagara,1.3762,1.3811,1579,0,0.0,0.0,0,0,4.78,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+59,Kuvempu Nagara M Block,0.6392,0.6446,737,0,0.0,0.0,0,0,4.33,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+60,Ashokapuram,1.4295,1.4301,1635,22,0.0192,1.35,207,467,3.35,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+61,Vidyaranyapuram,1.0015,1.0006,1144,0,0.0,0.0,35,66,2.9,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+62,Vishweshwaranagara,3.5151,3.5172,4021,318,0.2782,7.91,504,1033,4.17,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+63,J P Nagara,1.2328,1.2316,1408,23,0.0201,1.63,108,277,5.26,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+64,Aravindanagara,1.1428,1.1423,1306,0,0.0,0.0,0,0,4.56,Intermediate Phase 7 analysis output for Phase 8 ward profiling
+65,Srirampura,1.4515,1.4503,1658,5,0.0044,0.3,52,162,5.45,Intermediate Phase 7 analysis output for Phase 8 ward profiling

@@ -1,0 +1,66 @@
+ward_no,ward_name,area_km2,total_pixels_30m,persistent_hotspot_pixels,persistent_hotspot_km2,persistent_hotspot_pct_ward,moderate_hotspot_pixels,gi_star_99pct_hotspot_pixels,distance_to_imd_station_km,status
+1,Hebbalu Lakshmikanthanagar,1.468,1690,3,0.003,0.18,40,227,6.96,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+2,Manchegowdanakoppalu,0.751,846,0,0.0,0.0,16,75,6.38,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+3,Madeshwaranagara Badavane,0.739,856,0,0.0,0.0,29,164,5.82,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+4,Hebbalu Lokanayakananagar,0.845,971,4,0.004,0.41,43,252,6.11,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+5,Kumbarakoppalu,0.724,829,23,0.021,2.77,67,262,5.49,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+6,"Gokulam,Brudhavana",1.994,2275,73,0.066,3.21,122,164,4.47,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+7,Metagali,1.706,1953,50,0.045,2.56,135,224,5.69,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+8,Bannimantapa Hudco Badavane,1.89,2166,240,0.216,11.08,178,579,4.74,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+9,Kesare,1.218,1392,53,0.048,3.81,104,188,4.92,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+10,Rajivanagara,2.052,2346,51,0.046,2.17,146,377,4.9,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+11,Shanthinagara 1,0.951,1088,113,0.102,10.39,120,382,5.3,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+12,Shanthinagara 2,0.457,522,132,0.119,25.29,154,355,4.91,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+13,Udayagiri,0.613,703,3,0.003,0.43,342,317,4.37,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+14,Sathyanagara,0.61,698,4,0.004,0.57,108,100,3.61,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+15,Rajendranagara,0.637,727,14,0.013,1.93,106,217,4.13,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+16,Subashnagara,0.642,723,1,0.001,0.14,76,86,3.65,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+17,Bannimantapa,1.594,1830,276,0.248,15.08,243,615,3.74,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+18,Yadavagiri,2.329,2670,182,0.164,6.82,143,353,3.55,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+19,"Jayalakshmipuram,V.V.Mohalla",4.057,4624,14,0.013,0.3,87,215,3.91,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+20,Vijayanagara 1St & 2Nd Stage,2.859,3281,49,0.044,1.49,108,412,5.72,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+21,Gangothri Ward,3.904,4460,3,0.003,0.07,12,91,3.56,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+22,Padavarahalli_Vontikoppal,0.466,531,0,0.0,0.0,0,0,2.84,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+23,Subbarayanakere,1.955,2231,13,0.012,0.58,263,283,1.49,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+24,Mandi Mohalla,0.727,826,13,0.012,1.57,177,238,2.03,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+25,Thilaknagara,0.586,672,41,0.037,6.1,156,222,2.64,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+26,Meenabazaar,0.569,653,31,0.028,4.75,163,217,2.75,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+27,Yeraganahalli,1.261,1442,47,0.042,3.26,130,187,2.59,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+28,Gandhinagara,0.289,333,12,0.011,3.6,72,132,3.09,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+29,N R_Mohalla,0.422,480,59,0.053,12.29,141,243,3.41,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+30,Kyathamaranahalli,0.478,544,0,0.0,0.0,34,33,3.7,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+31,K N Pura & Gousianagara,0.256,292,113,0.102,38.7,107,238,4.18,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+32,"Gousianagara Ablock,Usmaniya Block",0.344,396,171,0.154,43.18,133,342,4.35,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+33,Ajizsait Nagara,0.201,231,177,0.159,76.62,19,231,4.8,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+34,Kalyanagiri,0.741,847,143,0.129,16.88,131,390,5.4,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+35,Sathgallai Badavane 1St Stage,1.608,1839,63,0.057,3.43,108,231,5.11,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+36,"Yaraganahalli, Ambedkar Colony",1.267,1450,8,0.007,0.55,128,246,5.25,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+37,Ragavendra Nagara,1.035,1174,1,0.001,0.09,40,50,4.27,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+38,Giriyabovipallya,0.79,914,9,0.008,0.98,72,113,4.04,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+39,Gathripuram 1St Stage,1.625,1855,19,0.017,1.02,61,42,2.99,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+40,Lashkar Mohalla,1.014,1160,0,0.0,0.0,3,0,1.88,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+41,Devarajamohalla,0.528,608,10,0.009,1.64,198,175,1.46,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+42,K G Koppal,1.676,1919,0,0.0,0.0,69,98,1.53,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+43,Tk_Layout,0.42,476,0,0.0,0.0,0,0,3.7,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+44,Janathanagara,1.143,1315,0,0.0,0.0,6,172,4.62,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+45,Sharadadevinagara,1.782,2039,6,0.005,0.29,28,123,4.46,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+46,Dattagalli,2.81,3206,13,0.012,0.41,246,584,4.95,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+47,Kuvempu Nagara,1.165,1332,0,0.0,0.0,0,0,2.57,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+48,Jayanagara,1.249,1426,31,0.028,2.17,78,94,2.8,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+49,Lakshmipuram,0.74,843,4,0.004,0.47,105,166,0.51,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+50,Sunnadakeri,0.412,474,9,0.008,1.9,73,61,0.17,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+51,Agrahara,1.927,2206,42,0.038,1.9,152,169,0.68,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+52,Ittigegudu,7.426,8484,41,0.037,0.48,346,330,2.82,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+53,Kurubarahalli,1.63,1859,3,0.003,0.16,41,120,4.66,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+54,Gunduraonagara,1.277,1453,0,0.0,0.0,27,28,2.24,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+55,Chamundipuram,0.646,742,23,0.021,3.1,72,176,1.32,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+56,Krishnamurthipuram,0.84,961,0,0.0,0.0,100,157,1.36,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+57,Kuvempu Nagara C I T B,1.187,1358,0,0.0,0.0,0,0,2.75,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+58,Ramakrishnanagara,1.376,1579,0,0.0,0.0,0,0,4.01,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+59,Kuvempu Nagara M Block,0.639,737,0,0.0,0.0,0,0,3.57,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+60,Ashokapuram,1.429,1635,22,0.02,1.35,207,467,2.74,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+61,Vidyaranyapuram,1.001,1144,0,0.0,0.0,35,66,2.43,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+62,Vishweshwaranagara,3.515,4021,318,0.286,7.91,504,1033,3.89,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+63,J P Nagara,1.233,1408,23,0.021,1.63,108,277,4.47,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+64,Aravindanagara,1.143,1306,0,0.0,0.0,0,0,3.86,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.
+65,Srirampura,1.452,1658,5,0.004,0.3,52,162,4.74,Intermediate Phase 7 analysis output for Phase 8 preparation. Not a final intervention ranking.

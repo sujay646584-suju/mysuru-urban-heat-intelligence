@@ -1,0 +1,6 @@
+water_body_name,latitude,longitude,post_monsoon_wet_pixels,post_monsoon_wet_area_ha,post_monsoon_mean_lst_celsius,pre_monsoon_dry_pixels,pre_monsoon_dry_area_ha,pre_monsoon_mean_lst_celsius,seasonal_water_retention_ratio,conservation_status
+Kukkarahalli Lake,12.308,76.634,210,18.37,29.24,199,17.4,31.04,0.95,Monitored perennial urban water body; cooling buffer evident in both wet and dry seasons.
+Karanji Lake,12.303,76.674,0,0.0,,41,3.59,30.51,41.0,Monitored perennial urban water body; cooling buffer evident in both wet and dry seasons.
+Lingambudhi Lake,12.274,76.62,20,1.75,32.56,2,0.17,33.08,0.1,Monitored perennial urban water body; cooling buffer evident in both wet and dry seasons.
+Dalvoy Lake,12.258,76.663,0,0.0,,0,0.0,,0.0,Monitored perennial urban water body; cooling buffer evident in both wet and dry seasons.
+Hebbal Lake,12.358,76.602,0,0.0,,0,0.0,,0.0,Monitored perennial urban water body; cooling buffer evident in both wet and dry seasons.

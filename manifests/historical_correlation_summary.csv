@@ -1,0 +1,24 @@
+acquisition_date,year_month,sensor,sampled_pixels,pearson_r_lst_ndvi,spearman_rho_lst_ndvi,pearson_r_lst_ndbi,spearman_rho_lst_ndbi,pearson_r_ndvi_ndbi,spearman_rho_ndvi_ndbi,notes
+2024-09-18,2024-09,Landsat 8,10000,-0.6042,-0.6432,0.8054,0.8088,-0.8132,-0.8396,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2024-10-28,2024-10,Landsat 9,10000,-0.7626,-0.7951,0.819,0.8159,-0.8805,-0.9246,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2024-11-05,2024-11,Landsat 8,10000,-0.6873,-0.7395,0.7923,0.7943,-0.8675,-0.9211,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2024-12-31,2024-12,Landsat 9,10000,-0.4312,-0.4651,0.6703,0.6496,-0.7642,-0.8048,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-01-08,2025-01,Landsat 8,10000,-0.4583,-0.4526,0.6815,0.6641,-0.7513,-0.7591,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-02-17,2025-02,Landsat 9,10000,-0.4929,-0.4973,0.7858,0.7848,-0.6543,-0.6565,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-03-29,2025-03,Landsat 8,10000,-0.7156,-0.6431,0.804,0.7628,-0.853,-0.7558,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-04-14,2025-04,Landsat 8,10000,-0.7461,-0.6779,0.78,0.7146,-0.8901,-0.7949,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-05-08,2025-05,Landsat 9,10000,-0.7499,-0.7324,0.8409,0.8178,-0.9061,-0.8957,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-06-01,2025-06,Landsat 8,10000,-0.4251,-0.4497,0.573,0.5852,-0.8701,-0.8904,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-07-11,2025-07,Landsat 9,10000,-0.3172,-0.3146,0.3941,0.4122,-0.8801,-0.8978,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-09-29,2025-09,Landsat 9,55,-0.824,-0.626,0.9339,0.7652,-0.9429,-0.9276,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-10-07,2025-10,Landsat 8,10000,-0.5984,-0.668,0.6853,0.7521,-0.9024,-0.9226,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-11-16,2025-11,Landsat 9,10000,-0.6447,-0.6698,0.7834,0.7662,-0.833,-0.8663,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2025-12-10,2025-12,Landsat 8,10000,-0.5502,-0.5928,0.7719,0.7713,-0.8154,-0.8477,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-01-19,2026-01,Landsat 9,10000,-0.5872,-0.5625,0.7252,0.7476,-0.8179,-0.744,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-02-12,2026-02,Landsat 8,10000,-0.5127,-0.4963,0.746,0.7569,-0.7248,-0.6808,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-03-08,2026-03,Landsat 9,10000,-0.6296,-0.6071,0.7538,0.7568,-0.8115,-0.7633,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-04-01,2026-04,Landsat 8,10000,-0.7279,-0.6788,0.8271,0.7901,-0.8675,-0.8119,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-05-03,2026-05,Landsat 8,10000,-0.6123,-0.5677,0.6865,0.6579,-0.8931,-0.8009,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-06-04,2026-06,Landsat 8,10000,-0.4732,-0.5004,0.5342,0.5535,-0.8702,-0.868,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-07-14,2026-07,Landsat 9,10000,-0.3472,-0.3648,0.4921,0.514,-0.8885,-0.8676,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.
+2026-09-08,2026-09,Landsat 8,10000,-0.5257,-0.5001,0.8039,0.7919,-0.7159,-0.7255,Sampled valid pixels across Mysuru AOI; spatial autocorrelation noted.

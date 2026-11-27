@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapContainer, TileLayer, Polygon, CircleMarker, Marker, useMapEvents, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Polygon, CircleMarker, Marker, GeoJSON, useMapEvents, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { useAppStore } from '../../store/useAppStore';
 import { MYSURU_CENTER, MYSURU_DEFAULT_ZOOM, MYSURU_AOI_BOUNDS, LAYERS } from '../../config/constants';
@@ -7,8 +7,9 @@ import { api } from '../../services/api';
 import { MapLegend } from './MapLegend';
 import { MapContextOverlay } from './MapContextOverlay';
 import { SelectedLocationPanel } from './SelectedLocationPanel';
+import { WardClimateIntelligencePanel } from '../ward/WardClimateIntelligencePanel';
 import { TimelineSlider } from '../controls/TimelineSlider';
-import { Crosshair, Globe, AlertCircle, RefreshCw } from 'lucide-react';
+import { Crosshair, Globe, AlertCircle, RefreshCw, Building2 } from 'lucide-react';
 
 // Automatically invalidate Leaflet size when sidebars open/collapse, container resizes, or window/orientation changes
 const MapResizer: React.FC<{ isSidebarOpen?: boolean; isAnalyticsOpen?: boolean }> = ({ isSidebarOpen, isAnalyticsOpen }) => {
@@ -77,6 +78,7 @@ const MapEventHandler: React.FC = () => {
       setHoveredCoordinates(null);
     },
     click(e) {
+      if ((e.originalEvent as any)?._wardClickHandled) return;
       setSelectedLocation({ lat: e.latlng.lat, lng: e.latlng.lng });
     }
   });
@@ -85,7 +87,7 @@ const MapEventHandler: React.FC = () => {
 };
 
 // Authoritative northern midpoint of the official Mysuru AOI bounding polygon [lat, lng]
-const AOI_NORTH_MIDPOINT: [number, number] = [12.40, 76.625];
+const AOI_NORTH_MIDPOINT: [number, number] = [12.40, 76.665];
 
 export interface MapWorkspaceProps {
   showTimeline?: boolean;
@@ -104,8 +106,17 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
 }) => {
   const {
     showAOIBoundary,
+    showWardBoundaries,
+    showMCCBoundary,
+    wardGeoJSON,
+    mccBoundaryGeoJSON,
+    hoveredWard,
+    setHoveredWard,
     hoveredCoordinates,
     selectedLocation,
+    isWardPanelOpen,
+    selectWard,
+    fetchWardBoundaries,
     activeLayer,
     selectedDate,
     layerOpacity,
@@ -118,18 +129,7 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
     isAnalyticsOpen
   } = useAppStore();
 
-  const effectiveSidebarOpen = isSidebarOpenProp !== undefined ? isSidebarOpenProp : storeIsSidebarOpen;
-  const currentLayerObj = LAYERS.find(l => l.id === activeLayer);
-
-  const handleTileError = () => {
-    // Non-blocking toast notification on tile loading error without crashing map
-    addToast({
-      type: 'warning',
-      title: 'Satellite Layer Notice',
-      message: `Satellite raster for ${currentLayerObj?.shortName || activeLayer} is temporarily unavailable.`,
-      duration: 4000,
-    });
-  };
+  const [tileErrorKey, setTileErrorKey] = React.useState<string | null>(null);
 
   // Resolve tile date_or_key based on layer type
   const getDateOrKey = (): string => {
@@ -139,12 +139,43 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
   };
 
   const dateOrKey = getDateOrKey();
+  const currentLayerKey = `${activeLayer}-${dateOrKey}`;
+
+  React.useEffect(() => {
+    setTileErrorKey(null);
+  }, [currentLayerKey]);
+
+  const effectiveSidebarOpen = isSidebarOpenProp !== undefined ? isSidebarOpenProp : storeIsSidebarOpen;
+  const currentLayerObj = LAYERS.find(l => l.id === activeLayer);
+
+  // Load MCC ward boundaries and dissolved perimeter once backend is connected
+  React.useEffect(() => {
+    if (backendConnected && (!wardGeoJSON || !mccBoundaryGeoJSON)) {
+      fetchWardBoundaries();
+    }
+  }, [backendConnected, wardGeoJSON, mccBoundaryGeoJSON, fetchWardBoundaries]);
+
+  const handleTileError = () => {
+    setTileErrorKey(currentLayerKey);
+    // Non-blocking toast notification on tile loading error without crashing map
+    addToast({
+      type: 'warning',
+      title: 'Satellite Layer Notice',
+      message: `No raster data available for ${currentLayerObj?.shortName || activeLayer} on ${dateOrKey}.`,
+      duration: 4000,
+    });
+  };
   const tileUrlTemplate = api.getTileUrlTemplate(activeLayer, dateOrKey);
 
   const cartoApiKey = import.meta.env.VITE_CARTO_API_KEY;
-  const cartoBasemapUrl = cartoApiKey
+  // If a CARTO API key is provided, use CARTO Voyager; otherwise fall back to clean, unwatermarked OpenStreetMap tiles for development
+  const basemapUrl = cartoApiKey
     ? `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${cartoApiKey}&api_key=${cartoApiKey}`
-    : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+    : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  const basemapAttribution = cartoApiKey
+    ? '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
   // Restrained study area identifier badge associated with northern AOI boundary
   const aoiLabelIcon = React.useMemo(() => {
@@ -188,10 +219,10 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
         className="h-full w-full rounded-2xl overflow-hidden"
         zoomControl={true}
       >
-        {/* CARTO Voyager Road-Oriented Geographic Base Map with Authenticated Tile URL */}
+        {/* Base Map: Authenticated CARTO Voyager or Clean OpenStreetMap Fallback */}
         <TileLayer
-          url={cartoBasemapUrl}
-          attribution='&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url={basemapUrl}
+          attribution={basemapAttribution}
           maxZoom={18}
         />
 
@@ -246,6 +277,62 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
           </>
         )}
 
+        {/* MCC Actual Dissolved Outer Municipal Perimeter (Solid Sky Blue, Irregular Multi-vertex Polygon) */}
+        {showMCCBoundary && mccBoundaryGeoJSON && (
+          <GeoJSON
+            key="mcc-dissolved-perimeter"
+            data={mccBoundaryGeoJSON as any}
+            style={{
+              color: '#38BDF8',
+              weight: 2.5,
+              opacity: 0.85,
+              fillColor: '#38BDF8',
+              fillOpacity: 0.02,
+              interactive: false,
+            }}
+          />
+        )}
+
+        {/* MCC 65-Ward Polygons with Hover Inspection and Click Selection */}
+        {showWardBoundaries && wardGeoJSON && (
+          <GeoJSON
+            key={`mcc-wards-${wardGeoJSON.ward_count}`}
+            data={wardGeoJSON as any}
+            style={(feature) => {
+              const isHovered = hoveredWard && hoveredWard.ward_no === feature?.properties?.ward_no;
+              return {
+                color: isHovered ? '#F59E0B' : '#60A5FA',
+                weight: isHovered ? 2.5 : 1.2,
+                opacity: isHovered ? 1.0 : 0.65,
+                fillColor: isHovered ? '#F59E0B' : '#3B82F6',
+                fillOpacity: isHovered ? 0.20 : 0.04,
+              };
+            }}
+            onEachFeature={(feature, layer) => {
+              layer.on({
+                mouseover: () => {
+                  if (feature?.properties) {
+                    setHoveredWard(feature.properties);
+                  }
+                },
+                mouseout: () => {
+                  setHoveredWard(null);
+                },
+                click: (e: any) => {
+                  L.DomEvent.stopPropagation(e);
+                  if (e?.originalEvent) {
+                    (e.originalEvent as any)._wardClickHandled = true;
+                    L.DomEvent.stopPropagation(e.originalEvent);
+                  }
+                  if (feature?.properties?.ward_no !== undefined) {
+                    selectWard(Number(feature.properties.ward_no));
+                  }
+                },
+              });
+            }}
+          />
+        )}
+
         {/* Click-Selected Location Target Pin */}
         {selectedLocation && (
           <>
@@ -278,9 +365,9 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
       </MapContainer>
 
       {/* Top-Left Hover Coordinates & Map Telemetry Badge */}
-      {/* Offsets cleanly below toggle button when sidebar is collapsed (top-14), or top-3 when sidebar is open */}
+      {/* Offset left-14 to clear Leaflet zoom controls (+ / -) and hide on narrow viewports */}
       <div
-        className={`absolute left-3 z-[1000] pointer-events-none hidden sm:flex flex-col space-y-1.5 transition-all duration-200 ${
+        className={`absolute left-14 z-[1000] pointer-events-none hidden lg:flex flex-col space-y-1.5 transition-all duration-200 ${
           effectiveSidebarOpen ? 'top-3' : 'top-14'
         }`}
       >
@@ -298,8 +385,25 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
 
         <div className="liquid-glass-chip px-3 py-1 rounded-xl shadow-card flex items-center space-x-2 text-[11px] font-mono text-[#A8B5C9]">
           <Globe className="w-3 h-3 text-[#8291A8]" />
-          <span>CRS: <strong className="text-[#F5F7FB] font-bold">EPSG:32643 (UTM 43N)</strong></span>
+          <span>CRS: <strong className="text-[#F5F7FB] font-bold">EPSG:4326 (WGS84)</strong></span>
+          <span className="text-[#5A6A80]">|</span>
+          <span className="text-[#8291A8]">UTM: EPSG:32643</span>
         </div>
+
+        {/* Ward Hover Inspection Badge (Phase 4) */}
+        {hoveredWard && (
+          <div className="liquid-glass-chip px-3 py-1.5 rounded-xl shadow-card flex items-center space-x-2 text-xs border border-blue-400/40 pointer-events-none animate-in fade-in duration-100">
+            <Building2 className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+            <div className="flex flex-col">
+              <span className="font-bold text-[#F5F7FB]">
+                Ward {hoveredWard.ward_no}: {hoveredWard.ward_name}
+              </span>
+              <span className="text-[10px] text-[#A8B5C9] font-mono">
+                Area: {hoveredWard.area_km2} km² · KGIS ID: {hoveredWard.ward_id} · MCC Municipal
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* On-Map Context & Layer Intelligence Overlay (Top-Right) */}
@@ -307,6 +411,9 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
 
       {/* Selected Location Information Panel (Bottom-Left) */}
       <SelectedLocationPanel />
+
+      {/* Ward Climate Intelligence Dashboard Panel (Phase 8) */}
+      <WardClimateIntelligencePanel />
 
       {/* API Error Banner with Retry Action if connection fails */}
       {apiError && !backendConnected && (
@@ -336,21 +443,29 @@ export const MapWorkspace: React.FC<MapWorkspaceProps> = ({
       {/* Custom Page Children Overlays */}
       {children}
 
+      {/* Missing Raster Banner for unavailable date/layer combinations */}
+      {tileErrorKey === currentLayerKey && (
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-[1010] pointer-events-none">
+          <div className="liquid-glass-slab border border-amber-500/40 text-amber-200 px-3 py-1.5 rounded-xl shadow-card text-xs flex items-center gap-2">
+            <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span>No raster data available for {currentLayerObj?.shortName || activeLayer} ({dateOrKey}).</span>
+          </div>
+        </div>
+      )}
+
       {/* Floating Timeline Control at Bottom Center (Lifted to ensure Leaflet attribution remains visible) */}
       {showTimeline && (
-        <div className="absolute bottom-7 sm:bottom-8 left-1/2 -translate-x-1/2 z-[1000] max-w-[calc(100vw-24px)] pointer-events-auto">
+        <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-[1000] max-w-[calc(100%-24px)] pointer-events-auto">
           <TimelineSlider />
         </div>
       )}
 
-      {/* Floating Map Legend at Bottom Right (Stacked above Timeline on mobile to prevent overlap) */}
+      {/* Floating Map Legend (Stacked above Timeline so it never collides with Timeline or Ward Panel) */}
       {showLegend && (
         <div
           className={`absolute z-[1000] transition-all duration-150 ${
-            showTimeline
-              ? 'bottom-22 sm:bottom-8 right-3 sm:right-4'
-              : 'bottom-7 sm:bottom-8 right-3 sm:right-4'
-          }`}
+            showTimeline ? 'bottom-[88px]' : 'bottom-7 sm:bottom-8'
+          } ${isWardPanelOpen ? 'left-3 sm:left-4' : 'right-3 sm:right-4'}`}
         >
           <MapLegend />
         </div>

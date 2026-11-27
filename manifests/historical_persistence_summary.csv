@@ -1,0 +1,6 @@
+category,code,pixels,area_km2,pct
+None (0%),0,66391,58.07,44.08
+Transient (1-39%),1,51542,45.08,34.22
+Moderate (40-69%),2,20057,17.54,13.32
+Persistent (>=70%),3,12608,11.03,8.37
+Insufficient Support (<5 obs),-9999,561,0.49,

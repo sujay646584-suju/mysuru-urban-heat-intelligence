@@ -7,8 +7,11 @@ from typing import Dict, Any, Optional
 
 from ..config import (
     DATA_STEP9_DIR, DATA_STEP10_DIR, DATA_REAL_DIR, RESULTS_STEP10_DIR,
+    DATA_LANDSAT_SCENES_DIR, DATA_LANDSAT_MONTHLY_DIR, DATA_LANDSAT_SEASONAL_DIR,
+    DATA_LANDSAT_PREDICTIONS_DIR,
     PERSISTENCE_AREAS_PATH, OBSERVATION_DATES, USE_CANDIDATE_DATA
 )
+from .metadata_service import MetadataService
 from ..schemas.responses import (
     ZonalStatisticsResponse, HotspotStatisticsResponse,
     PersistenceStatisticsResponse, PersistenceCategoryItem,
@@ -38,19 +41,41 @@ class StatisticsService:
     @staticmethod
     def _resolve_raster_path(layer: str, date: Optional[str] = None, candidate: bool = False) -> Path:
         if candidate:
+            valid_dates = [d["date"] for d in MetadataService.get_observation_dates()]
             if layer in ["lst", "ndvi", "ndbi"]:
-                if not date or date not in OBSERVATION_DATES:
+                if not date or date not in valid_dates:
                     raise ValueError(f"Date '{date}' is invalid for layer '{layer}'")
+                for candidate_path in [
+                    DATA_REAL_DIR / f"{layer}_{date}.tif",
+                    DATA_LANDSAT_SCENES_DIR / f"{layer}_{date}.tif",
+                    DATA_LANDSAT_MONTHLY_DIR / f"{layer}_{date}.tif",
+                    DATA_LANDSAT_SEASONAL_DIR / f"{layer}_{date}.tif",
+                ]:
+                    if candidate_path.exists():
+                        return candidate_path
                 return DATA_REAL_DIR / f"{layer}_{date}.tif"
 
             elif layer in ["valid", "ref_label"]:
-                if not date or date not in OBSERVATION_DATES:
+                if not date or date not in valid_dates:
                     raise ValueError(f"Date '{date}' is invalid for layer '{layer}'")
+                for candidate_path in [
+                    DATA_REAL_DIR / f"valid_{date}.tif",
+                    DATA_LANDSAT_SCENES_DIR / f"valid_{date}.tif",
+                    DATA_LANDSAT_MONTHLY_DIR / f"valid_{date}.tif",
+                ]:
+                    if candidate_path.exists():
+                        return candidate_path
                 return DATA_REAL_DIR / f"valid_{date}.tif"
 
             elif layer in ["rf_prob", "rf_class"]:
-                if not date or date not in OBSERVATION_DATES:
+                if not date or date not in valid_dates:
                     raise ValueError(f"Date '{date}' is invalid for layer '{layer}'")
+                for candidate_path in [
+                    DATA_REAL_DIR / "predictions" / f"{layer}_{date}.tif",
+                    DATA_LANDSAT_PREDICTIONS_DIR / f"{layer}_{date}.tif",
+                ]:
+                    if candidate_path.exists():
+                        return candidate_path
                 return DATA_REAL_DIR / "predictions" / f"{layer}_{date}.tif"
 
             elif layer in ["persistence", "continuous_persistence"]:
@@ -141,27 +166,37 @@ class StatisticsService:
 
             # Calculate pixel area in km² using 30m pixel resolution (0.0009 km²)
             area_km2 = float(valid_pixels * PIXEL_AREA_KM2)
+            valid_coverage_pct = round((valid_pixels / total_pixels) * 100.0, 2) if total_pixels > 0 else 0.0
 
-            if valid_pixels > 0:
-                min_val = float(np.min(valid_arr))
-                max_val = float(np.max(valid_arr))
-                mean_val = float(np.mean(valid_arr))
-                std_val = float(np.std(valid_arr))
+            if valid_pixels == 0:
+                coverage_status = "no_valid_data"
+                min_val = max_val = mean_val = std_val = None
             else:
-                min_val, max_val, mean_val, std_val = 0.0, 0.0, 0.0, 0.0
+                if valid_coverage_pct < 25.0:
+                    coverage_status = "insufficient_coverage"
+                elif valid_coverage_pct < 50.0:
+                    coverage_status = "partial_coverage"
+                else:
+                    coverage_status = "adequate_coverage"
+                min_val = round(float(np.min(valid_arr)), 4)
+                max_val = round(float(np.max(valid_arr)), 4)
+                mean_val = round(float(np.mean(valid_arr)), 4)
+                std_val = round(float(np.std(valid_arr)), 4)
 
         unit = StatisticsService.LAYER_UNITS.get(layer, "")
 
         return ZonalStatisticsResponse(
             layer=layer,
             date=date,
-            min=round(min_val, 4),
-            max=round(max_val, 4),
-            mean=round(mean_val, 4),
-            std=round(std_val, 4),
+            min=min_val,
+            max=max_val,
+            mean=mean_val,
+            std=std_val,
             valid_pixels=valid_pixels,
             nodata_pixels=nodata_pixels,
             total_pixels=total_pixels,
+            valid_coverage_pct=valid_coverage_pct,
+            coverage_status=coverage_status,
             area_km2=round(area_km2, 3),
             unit=unit
         )

@@ -8,6 +8,27 @@ import {
   HotspotStatisticsResponse,
   PersistenceStatisticsResponse,
   GiStarStatisticsResponse,
+  PointQueryResponse,
+  WardsGeoJSONResponse,
+  MCCBoundaryResponse,
+  WardAtPointResponse,
+  WeatherSourcesResponse,
+  SatelliteMatchedWeatherResponse,
+  WardWeatherSupportResponse,
+  HistoricalPersistenceResponse,
+  HistoricalGiStarResponse,
+  HistoricalModelValidationResponse,
+  HistoricalLandcoverChangeResponse,
+  HistoricalWaterbodiesResponse,
+  HistoricalUrbanPeriurbanResponse,
+  HistoricalWardIntermediateResponse,
+  WardSummaryListResponse,
+  WardRankingsResponse,
+  WardClimateIntelligenceProfile,
+  WardTimeseriesResponse,
+  WardInterventionsResponse,
+  TemporalSummaryResponse,
+  CitywideReportResponse,
   LayerType
 } from '../types';
 
@@ -154,6 +175,146 @@ class ApiService {
   // 9. Map Tile URL Constructor
   getTileUrlTemplate(layer: LayerType, dateOrKey: string): string {
     return `${this.baseUrl}/tiles/${layer}/${dateOrKey}/{z}/{x}/{y}.png?v=3.10k`;
+  }
+
+  // 10. Real Geospatial Point Pixel Query
+  async queryPoint(
+    lat: number,
+    lng: number,
+    date?: string,
+    layer?: string,
+    candidate?: boolean
+  ): Promise<PointQueryResponse> {
+    const query = new URLSearchParams();
+    query.append('lat', lat.toString());
+    query.append('lng', lng.toString());
+    if (date) query.append('date', date);
+    if (layer) query.append('layer', layer);
+    if (candidate !== undefined) query.append('candidate', candidate.toString());
+    return this.fetchJson<PointQueryResponse>(`/query/point?${query.toString()}`);
+  }
+
+  // 11. MCC Ward Boundary Polygons (Phase 4)
+  async getWardBoundaries(): Promise<WardsGeoJSONResponse> {
+    return this.fetchJson<WardsGeoJSONResponse>('/boundaries/wards');
+  }
+
+  // 12. MCC Outer Boundary Extent (Phase 4)
+  async getMCCBoundary(): Promise<MCCBoundaryResponse> {
+    return this.fetchJson<MCCBoundaryResponse>('/boundaries/mcc');
+  }
+
+  // 13. Ward at Coordinates Query (Phase 4)
+  async getWardAtPoint(lat: number, lng: number): Promise<WardAtPointResponse> {
+    return this.fetchJson<WardAtPointResponse>(`/boundaries/ward-at-point?lat=${lat}&lng=${lng}`);
+  }
+
+  // 14. Weather Provenance and In-situ Station Metadata (Phase 6)
+  async getWeatherSources(): Promise<WeatherSourcesResponse> {
+    return this.fetchJson<WeatherSourcesResponse>('/weather/sources');
+  }
+
+  // 15. Temporally Matched Weather for Landsat Overpasses (Phase 6)
+  async getSatelliteMatchedWeather(date?: string): Promise<SatelliteMatchedWeatherResponse> {
+    const q = date ? `?date=${encodeURIComponent(date)}` : '';
+    return this.fetchJson<SatelliteMatchedWeatherResponse>(`/weather/satellite-matched${q}`);
+  }
+
+  // 16. Weather Spatial Support for 65 MCC Administrative Wards (Phase 6)
+  async getWardWeatherCoverage(wardNo?: string | number): Promise<WardWeatherSupportResponse> {
+    const q = wardNo !== undefined ? `?ward_no=${encodeURIComponent(wardNo.toString())}` : '';
+    return this.fetchJson<WardWeatherSupportResponse>(`/weather/coverage${q}`);
+  }
+
+  // 17. Daily Weather Records (Phase 6)
+  async getDailyWeather(options: { date?: string; startDate?: string; endDate?: string; source?: string } = {}): Promise<any> {
+    const query = new URLSearchParams();
+    if (options.date) query.append('date', options.date);
+    if (options.startDate) query.append('start_date', options.startDate);
+    if (options.endDate) query.append('end_date', options.endDate);
+    if (options.source) query.append('source', options.source);
+    const qs = query.toString() ? `?${query.toString()}` : '';
+    return this.fetchJson<any>(`/weather/daily${qs}`);
+  }
+
+  // 18. Historical Persistence Analysis (Phase 7)
+  async getHistoricalPersistence(): Promise<HistoricalPersistenceResponse> {
+    return this.fetchJson<HistoricalPersistenceResponse>('/analysis/persistence');
+  }
+
+  // 19. Historical Gi* Spatial Clustering Analysis (Phase 7)
+  async getHistoricalGiStar(): Promise<HistoricalGiStarResponse> {
+    return this.fetchJson<HistoricalGiStarResponse>('/analysis/gi-star');
+  }
+
+  // 20. Historical Random Forest Temporal Validation (Phase 7)
+  async getHistoricalModelValidation(): Promise<HistoricalModelValidationResponse> {
+    return this.fetchJson<HistoricalModelValidationResponse>('/analysis/model-validation');
+  }
+
+  // 21. Historical Land-Cover Spectral Shifts (Phase 7)
+  async getHistoricalLandcoverChange(): Promise<HistoricalLandcoverChangeResponse> {
+    return this.fetchJson<HistoricalLandcoverChangeResponse>('/analysis/landcover-change');
+  }
+
+  // 22. Historical Water Body Cooling Buffer Investigation (Phase 7)
+  async getHistoricalWaterbodies(): Promise<HistoricalWaterbodiesResponse> {
+    return this.fetchJson<HistoricalWaterbodiesResponse>('/analysis/waterbodies');
+  }
+
+  // 23. Historical Urban vs. Peri-Urban Comparison (Phase 7)
+  async getHistoricalUrbanPeriurban(): Promise<HistoricalUrbanPeriurbanResponse> {
+    return this.fetchJson<HistoricalUrbanPeriurbanResponse>('/analysis/urban-periurban');
+  }
+
+  // 24. Historical Ward Intermediate Summary (Phase 7 / Phase 8 Bridge)
+  async getHistoricalWardIntermediate(wardNo?: number | string): Promise<HistoricalWardIntermediateResponse> {
+    const q = wardNo !== undefined ? `?ward_no=${encodeURIComponent(wardNo.toString())}` : '';
+    return this.fetchJson<HistoricalWardIntermediateResponse>(`/analysis/ward-intermediate${q}`);
+  }
+
+  // 25. Phase 8: MCC Ward Climate Intelligence (All 65 Ward Summaries)
+  async getWardSummaries(): Promise<WardSummaryListResponse> {
+    return this.fetchJson<WardSummaryListResponse>('/wards/intelligence');
+  }
+
+  // 26. Phase 8: MCC Ward Environmental Rankings
+  async getWardRankings(): Promise<WardRankingsResponse> {
+    return this.fetchJson<WardRankingsResponse>('/wards/rankings');
+  }
+
+  // 27. Phase 8: Full Ward Climate Intelligence Profile
+  async getWardProfile(wardId: number): Promise<WardClimateIntelligenceProfile> {
+    return this.fetchJson<WardClimateIntelligenceProfile>(`/wards/${wardId}/profile`);
+  }
+
+  // 28. Phase 8: Multi-Temporal Ward Timeseries
+  async getWardTimeseries(wardId: number): Promise<WardTimeseriesResponse> {
+    return this.fetchJson<WardTimeseriesResponse>(`/wards/${wardId}/timeseries`);
+  }
+
+  // 29. Phase 8: Evidence-Based Municipal Planning Interventions
+  async getWardInterventions(wardId: number): Promise<WardInterventionsResponse> {
+    return this.fetchJson<WardInterventionsResponse>(`/wards/${wardId}/interventions`);
+  }
+
+  // 30. Phase 9: Verified Temporal & Seasonal Summary (8 ref + 25 historical)
+  async getTemporalSummary(): Promise<TemporalSummaryResponse> {
+    return this.fetchJson<TemporalSummaryResponse>('/analysis/temporal-summary');
+  }
+
+  // 31. Phase 9: Citywide Research Summary Report
+  async getCitywideReport(): Promise<CitywideReportResponse> {
+    return this.fetchJson<CitywideReportResponse>('/reports/citywide');
+  }
+
+  // 32. Phase 9: CSV & Excel Export URLs
+  getCsvExportUrl(dataset: string): string {
+    return `${this.baseUrl}/export/csv/${encodeURIComponent(dataset)}`;
+  }
+
+  getExcelExportUrl(): string {
+    return `${this.baseUrl}/export/excel`;
   }
 }
 

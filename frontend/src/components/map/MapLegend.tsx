@@ -7,7 +7,7 @@ export const MapLegend: React.FC = () => {
   const { activeLayer, giStarStats } = useAppStore();
   const [isCollapsed, setIsCollapsed] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.innerWidth < 768;
+      return window.innerWidth < 1280;
     }
     return false;
   });

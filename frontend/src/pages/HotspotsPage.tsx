@@ -266,9 +266,9 @@ export const HotspotsPage: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <StatCard
                     title="Mean Probability"
-                    value={zonalStats?.mean !== undefined ? zonalStats.mean.toFixed(3) : "0.245"}
-                    unit="Prob"
-                    subtitle="Zonal mean prediction confidence"
+                    value={isLoadingStats ? "—" : zonalStats?.mean != null ? zonalStats.mean.toFixed(3) : (backendConnected ? "No Data" : "0.245")}
+                    unit={zonalStats?.mean != null || !backendConnected ? "Prob" : ""}
+                    subtitle={zonalStats?.mean == null && backendConnected && !isLoadingStats ? `Unavailable for ${selectedDate}` : "Zonal mean prediction confidence"}
                     icon={Activity}
                     accentColor="#dc2626"
                     isLoading={isLoadingStats}
@@ -277,9 +277,9 @@ export const HotspotsPage: React.FC = () => {
 
                   <StatCard
                     title="Max Probability"
-                    value={zonalStats?.max !== undefined ? zonalStats.max.toFixed(3) : "0.986"}
-                    unit="Prob"
-                    subtitle="Peak pixel hotspot confidence"
+                    value={isLoadingStats ? "—" : zonalStats?.max != null ? zonalStats.max.toFixed(3) : (backendConnected ? "No Data" : "0.986")}
+                    unit={zonalStats?.max != null || !backendConnected ? "Prob" : ""}
+                    subtitle={zonalStats?.max == null && backendConnected && !isLoadingStats ? `Unavailable for ${selectedDate}` : "Peak pixel hotspot confidence"}
                     icon={AlertTriangle}
                     accentColor="#b91c1c"
                     isLoading={isLoadingStats}
@@ -288,9 +288,9 @@ export const HotspotsPage: React.FC = () => {
 
                   <StatCard
                     title="Min Probability"
-                    value={zonalStats?.min !== undefined ? zonalStats.min.toFixed(3) : "0.002"}
-                    unit="Prob"
-                    subtitle="Lowest pixel confidence"
+                    value={isLoadingStats ? "—" : zonalStats?.min != null ? zonalStats.min.toFixed(3) : (backendConnected ? "No Data" : "0.002")}
+                    unit={zonalStats?.min != null || !backendConnected ? "Prob" : ""}
+                    subtitle={zonalStats?.min == null && backendConnected && !isLoadingStats ? `Unavailable for ${selectedDate}` : "Lowest pixel confidence"}
                     icon={ShieldCheck}
                     accentColor="#0284c7"
                     isLoading={isLoadingStats}

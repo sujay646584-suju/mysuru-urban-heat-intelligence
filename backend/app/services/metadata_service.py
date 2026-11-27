@@ -8,7 +8,7 @@ from typing import Dict, Any, List
 from ..config import (
     BASE_DIR, DATA_STEP10_DIR, RESULTS_STEP10_DIR, RESULTS_STEP10_9_DIR,
     LOCKED_MODEL_PATH, LOCKED_MODEL_METADATA_PATH, LOCKED_METRICS_PATH,
-    OBSERVATION_DATES
+    OBSERVATION_DATES, HISTORICAL_MANIFEST_PATH
 )
 from ..schemas.responses import MetadataResponse, ModelInfoResponse, LockedTestMetrics
 
@@ -20,8 +20,8 @@ class MetadataService:
             project_title="Machine Learning-Based Urban Heat Hotspot Detection Using LST, NDVI and NDBI from Landsat Imagery",
             study_area="Mysuru, Karnataka, India",
             crs="EPSG:32643 (UTM Zone 43N)",
-            bbox_wgs84=[76.50, 12.15, 76.75, 12.40],
-            total_area_km2=461.50,
+            bbox_wgs84=[76.55, 12.20, 76.78, 12.40],
+            total_area_km2=554.50,
             built_area_km2=132.129,
             built_pixels_count=146810,
             observation_dates_count=len(OBSERVATION_DATES),
@@ -29,7 +29,7 @@ class MetadataService:
         )
 
     @staticmethod
-    def get_observation_dates() -> List[Dict[str, str]]:
+    def get_observation_dates(include_historical: bool = True) -> List[Dict[str, Any]]:
         satellites = [
             ("2023-04-01", "Landsat 9", "LC09_144051_20230401"),
             ("2023-04-09", "Landsat 8", "LC08_144051_20230409"),
@@ -40,7 +40,33 @@ class MetadataService:
             ("2023-05-19", "Landsat 9", "LC09_144051_20230519"),
             ("2023-05-27", "Landsat 8", "LC08_144051_20230527")
         ]
-        return [{"date": d, "satellite": s, "scene_id": sc} for d, s, sc in satellites]
+        results = [{
+            "date": d,
+            "satellite": s,
+            "scene_id": sc,
+            "category": "reference_2023",
+            "tier": "T1",
+            "cloud_cover_pct": 0.0,
+            "valid_fraction": 1.0
+        } for d, s, sc in satellites]
+
+        if include_historical and HISTORICAL_MANIFEST_PATH.exists():
+            try:
+                h_df = pd.read_csv(HISTORICAL_MANIFEST_PATH)
+                for _, r in h_df.iterrows():
+                    results.append({
+                        "date": str(r["acquisition_date"]),
+                        "satellite": str(r["sensor"]),
+                        "scene_id": str(r["scene_id"]),
+                        "category": "historical_scene",
+                        "tier": str(r.get("tier", "T1")),
+                        "cloud_cover_pct": float(r.get("cloud_cover_metadata", 0.0)),
+                        "valid_fraction": float(r.get("aoi_valid_fraction", 0.0))
+                    })
+            except Exception:
+                pass
+
+        return results
 
     @staticmethod
     def get_model_info() -> ModelInfoResponse:

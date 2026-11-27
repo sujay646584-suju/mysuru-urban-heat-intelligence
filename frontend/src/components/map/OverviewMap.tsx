@@ -30,9 +30,14 @@ export const OverviewMap: React.FC = () => {
   const [coords, setCoords] = React.useState<{ lat: number; lng: number } | null>(null);
 
   const cartoApiKey = import.meta.env.VITE_CARTO_API_KEY;
-  const cartoBasemapUrl = cartoApiKey
+  // If a CARTO API key is provided, use CARTO Voyager; otherwise fall back to clean, unwatermarked OpenStreetMap tiles for development
+  const basemapUrl = cartoApiKey
     ? `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${cartoApiKey}&api_key=${cartoApiKey}`
-    : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+    : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  const basemapAttribution = cartoApiKey
+    ? '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
   return (
     <div className="relative w-full h-[420px] sm:h-[480px] rounded-2xl overflow-hidden border border-white/12 shadow-card bg-[#030611] select-none">
@@ -44,10 +49,10 @@ export const OverviewMap: React.FC = () => {
         zoomControl={true}
       >
         <OverviewMapResizer />
-        {/* CARTO Voyager Road-Oriented Geographic Base Map */}
+        {/* Base Map: Authenticated CARTO Voyager or Clean OpenStreetMap Fallback */}
         <TileLayer
-          url={cartoBasemapUrl}
-          attribution='&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url={basemapUrl}
+          attribution={basemapAttribution}
           maxZoom={18}
         />
 

@@ -306,16 +306,34 @@ export const MethodologyPage: React.FC = () => {
           </div>
           <div className="space-y-2 text-amber-200/90 text-xs sm:text-sm leading-relaxed">
             <p>
-              • <strong>Skin vs Air Temperature:</strong> Landsat LST measures surface radiometric skin temperature at satellite overpass (~10:45 AM), which differs substantially from 2 m ambient air temperature.
+              • <strong>1. Surface vs. 2-Metre Air Temperature:</strong> Landsat LST measures surface radiometric skin temperature at satellite overpass (~10:45 AM IST), not 2-metre ambient air temperature.
             </p>
             <p>
-              • <strong>Pseudo-Reference Labels:</strong> Training labels represent statistical percentiles (P80 LST) and are designated as pseudo-reference labels, not independently verified ground truth.
+              • <strong>2. Coarser Native Thermal Resolution:</strong> Landsat thermal infrared bands (TIRS ST_B10) have coarser native spatial resolution (~100 m) than the 30 m analytical grid; resampling to 30 m aligns grids but does not create additional thermal detail.
             </p>
             <p>
-              • <strong>Heatwaves vs Hotspots:</strong> Relative surface thermal hotspots do not by themselves constitute official meteorological heatwaves declared by government weather agencies.
+              • <strong>3. Spectral Indices Do Not Prove Conversion:</strong> NDVI and NDBI shifts alone reflect spectral/phenological variation and do not independently establish permanent land-cover conversion without ground verification.
             </p>
             <p>
-              • <strong>Correlation vs Causation:</strong> While NDBI and NDVI correlate strongly with LST, thermal hotspots emerge from complex thermodynamic interactions including albedo, thermal mass, and anthropogenic emissions.
+              • <strong>4. Shared ERA5-Land Gridded Weather:</strong> ERA5-Land and NASA POWER meteorological values represent shared regional gridded context across all 65 MCC wards, not independent ward-level weather stations.
+            </p>
+            <p>
+              • <strong>5. IMD Station Metadata Scope:</strong> IMD Mysore (Station 43286) is documented as station reference metadata only and must not be interpreted as continuous daily observed station records.
+            </p>
+            <p>
+              • <strong>6. Random Forest Proxy-Label Evaluation:</strong> The locked Random Forest model is trained and evaluated against P80 LST pseudo-reference labels (exploratory precision ~37.5% on 2024–2026 historical scenes), not independent ground-truth thermal sensors.
+            </p>
+            <p>
+              • <strong>7. Exploratory Gi* Spatial Clustering:</strong> Multi-temporal Getis-Ord Gi* clusters on the historical mean LST surface are exploratory spatial autocorrelation indicators without spatial FDR correction.
+            </p>
+            <p>
+              • <strong>8. Low-Coverage Unrepresentativeness:</strong> Cloud-masked observations with low valid-pixel coverage (&lt;25% or 0%) can produce unrepresentative citywide averages and are excluded from default aggregate comparisons.
+            </p>
+            <p>
+              • <strong>9. Two-Year Period &amp; Climate Trends:</strong> Observations spanning September 2024–September 2026 (plus 8 April–May 2023 reference scenes) do not establish a long-term climate-change trend.
+            </p>
+            <p>
+              • <strong>10. QA_PIXEL &amp; Ward Aggregation:</strong> QA_PIXEL cloud/shadow masking and ward-level rasterization using WGS-84 ellipsoidal pixel areas (mean 874.57 m²) leave occasional unmasked cloud-edge cold tails (e.g., 2023-05-03) and unequal per-pixel observation counts across wards.
             </p>
           </div>
           <div className="pt-3 border-t border-amber-500/25 text-[11px] font-mono text-amber-300 flex items-center justify-between flex-wrap gap-2">

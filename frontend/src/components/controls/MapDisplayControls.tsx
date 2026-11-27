@@ -1,13 +1,17 @@
 import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
-import { Eye, MapPin } from 'lucide-react';
+import { Eye, MapPin, Building2, Square } from 'lucide-react';
 
 export const MapDisplayControls: React.FC<{ className?: string }> = ({ className = '' }) => {
   const {
     layerOpacity,
     setLayerOpacity,
     showAOIBoundary,
-    setShowAOIBoundary
+    setShowAOIBoundary,
+    showWardBoundaries,
+    setShowWardBoundaries,
+    showMCCBoundary,
+    setShowMCCBoundary,
   } = useAppStore();
 
   return (
@@ -39,7 +43,7 @@ export const MapDisplayControls: React.FC<{ className?: string }> = ({ className
       <div className="flex items-center justify-between pt-2 border-t border-white/10">
         <span className="text-xs text-[#F5F7FB] font-medium flex items-center space-x-1.5">
           <MapPin className="w-3.5 h-3.5 text-[#19D3C5]" />
-          <span>Mysuru AOI Boundary</span>
+          <span>Research AOI Boundary</span>
         </span>
         <button
           onClick={() => setShowAOIBoundary(!showAOIBoundary)}
@@ -54,6 +58,54 @@ export const MapDisplayControls: React.FC<{ className?: string }> = ({ className
           <div
             className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
               showAOIBoundary ? 'translate-x-4' : 'translate-x-0'
+            }`}
+          />
+        </button>
+      </div>
+
+      {/* MCC Ward Boundaries Switch */}
+      <div className="flex items-center justify-between pt-2 border-t border-white/10">
+        <span className="text-xs text-[#F5F7FB] font-medium flex items-center space-x-1.5">
+          <Building2 className="w-3.5 h-3.5 text-blue-400" />
+          <span>MCC 65 Wards</span>
+        </span>
+        <button
+          onClick={() => setShowWardBoundaries(!showWardBoundaries)}
+          className={`w-9 h-5 rounded-full transition-colors relative p-0.5 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-hidden cursor-pointer ${
+            showWardBoundaries ? 'bg-blue-500' : 'bg-white/10 border border-white/20'
+          }`}
+          role="switch"
+          aria-checked={showWardBoundaries}
+          title={showWardBoundaries ? "Hide MCC wards" : "Show MCC wards"}
+          aria-label={showWardBoundaries ? "Hide MCC wards" : "Show MCC wards"}
+        >
+          <div
+            className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+              showWardBoundaries ? 'translate-x-4' : 'translate-x-0'
+            }`}
+          />
+        </button>
+      </div>
+
+      {/* MCC Outer Boundary Switch */}
+      <div className="flex items-center justify-between pt-2 border-t border-white/10">
+        <span className="text-xs text-[#F5F7FB] font-medium flex items-center space-x-1.5">
+          <Square className="w-3.5 h-3.5 text-sky-400" />
+          <span>MCC Municipal Extent</span>
+        </span>
+        <button
+          onClick={() => setShowMCCBoundary(!showMCCBoundary)}
+          className={`w-9 h-5 rounded-full transition-colors relative p-0.5 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-hidden cursor-pointer ${
+            showMCCBoundary ? 'bg-sky-500' : 'bg-white/10 border border-white/20'
+          }`}
+          role="switch"
+          aria-checked={showMCCBoundary}
+          title={showMCCBoundary ? "Hide MCC boundary" : "Show MCC boundary"}
+          aria-label={showMCCBoundary ? "Hide MCC boundary" : "Show MCC boundary"}
+        >
+          <div
+            className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+              showMCCBoundary ? 'translate-x-4' : 'translate-x-0'
             }`}
           />
         </button>

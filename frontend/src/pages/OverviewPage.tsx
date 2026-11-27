@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
+import { api } from '../services/api';
+import { CitywideReportResponse } from '../types';
 import { OverviewMap } from '../components/map/OverviewMap';
 import { StatCard } from '../components/common/StatCard';
 import {
@@ -15,7 +17,9 @@ import {
   ArrowRight,
   Calendar,
   Satellite,
-  Compass
+  Compass,
+  Award,
+  FileText
 } from 'lucide-react';
 
 export const OverviewPage: React.FC = () => {
@@ -32,9 +36,16 @@ export const OverviewPage: React.FC = () => {
     fetchLayerStats
   } = useAppStore();
 
+  const [cityReport, setCityReport] = useState<CitywideReportResponse | null>(null);
+
   useEffect(() => {
     fetchLayerStats();
   }, [fetchLayerStats, selectedDate]);
+
+  useEffect(() => {
+    if (!backendConnected) return;
+    api.getCitywideReport().then(setCityReport).catch(() => {});
+  }, [backendConnected]);
 
   const analysisViews = [
     {
@@ -93,6 +104,38 @@ export const OverviewPage: React.FC = () => {
       color: '#0f766e',
       badge: 'Academic Protocol',
     },
+    {
+      to: '/wards',
+      title: 'Ward Comparison & Rankings',
+      description: 'Compare all 65 MCC wards by persistent hotspot %, mean LST, NDVI, NDBI, and validated rankings.',
+      icon: Award,
+      color: '#f59e0b',
+      badge: '65 MCC Wards',
+    },
+    {
+      to: '/temporal',
+      title: 'Temporal & Seasonal Analysis',
+      description: 'Separate 2023 reference (8) and 2024–2026 historical (25) series with explicit coverage thresholds.',
+      icon: Calendar,
+      color: '#38bdf8',
+      badge: '33 Scenes',
+    },
+    {
+      to: '/planning',
+      title: 'MCC Planning Intelligence',
+      description: 'Thermal priority groups, lake surface-temperature contrasts, and evidence-based planning opportunities.',
+      icon: Compass,
+      color: '#10b981',
+      badge: 'Decision Support',
+    },
+    {
+      to: '/reports',
+      title: 'Reports & Data Export',
+      description: 'Generate ward/citywide academic reports (PDF) and export verified CSV and multi-sheet Excel workbooks.',
+      icon: FileText,
+      color: '#19D3C5',
+      badge: 'CSV · XLSX · PDF',
+    },
   ];
 
   const workflowSteps = [
@@ -143,24 +186,28 @@ export const OverviewPage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#F8FAFC]">
-              Urban Thermal Intelligence{' '}
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#F8FAFC]">
+              Mysuru Urban Heat Intelligence and{' '}
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#FBBF24]">
-                Observatory
+                Climate Action Platform
               </span>
             </h1>
 
+            <p className="text-xs sm:text-sm font-semibold text-[#19D3C5]">
+              Academic Project: Machine Learning-Based Urban Heat Hotspot Detection Using LST, NDVI and NDBI from Landsat Imagery
+            </p>
+
             <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed max-w-2xl">
-              Multi-temporal satellite remote sensing observatory synthesizing USGS Landsat 8/9 Level-2 radiometry, optical vegetation-impervious indices, and Random Forest spatial predictions across Mysuru.
+              Primary geography: 65 Mysuru City Corporation (MCC) KGIS wards · Secondary geography: 554.5 km² research AOI · Historical study period: Sep 2024–Sep 2026 (25 scenes, 23 with valid pixels) · Reference observations: Apr–May 2023 (8 scenes).
             </p>
           </div>
 
           {/* Date Selector Badge */}
           <div className="shrink-0 liquid-glass-subtle rounded-2xl p-3.5 space-y-2 lg:w-60 border border-white/14 shadow-lg">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#A8B5C9]">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#A8B5C9]">
               <span className="flex items-center space-x-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#19D3C5]" />
-                <span className="font-mono text-[11px] uppercase tracking-wide">Observation Cadence</span>
+                <span className="font-mono text-[11px] uppercase tracking-wide">Observation</span>
               </span>
               <span className="text-[11px] font-mono font-bold text-[#19D3C5]">
                 {dates.find(d => d.date === selectedDate)?.satellite || 'Landsat 9'}
@@ -182,55 +229,107 @@ export const OverviewPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Core Backend-Derived Metrics Grid */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <StatCard
-          title="Built Area Domain"
-          value={metadata ? metadata.built_area_km2.toFixed(2) : "132.13"}
-          unit="km²"
-          subtitle="Analyzed urban footprint"
-          icon={Building2}
-          accentColor="#8b5cf6"
-          isLoading={isLoadingStats}
-          isError={!backendConnected && !metadata}
-          errorMessage="Metadata offline"
-        />
+      {/* Core Backend-Derived Metrics Grid (Explicit Temporal & Spatial Scopes) */}
+      {(() => {
+        const selectedDateMeta = dates.find((d) => d.date === selectedDate);
+        const dateScopeLabel = selectedDateMeta?.category === 'historical_scene' ? 'Hist 2024–2026' : 'Ref 2023';
+        return (
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <StatCard
+              title="Valid Built-Up Domain"
+              value={cityReport?.valid_built_domain_km2 != null ? cityReport.valid_built_domain_km2.toFixed(2) : (metadata ? metadata.built_area_km2.toFixed(2) : "131.72")}
+              unit="km²"
+              subtitle={`2024–2026 WGS-84 (150,598 px) · Step 10 baseline: ${metadata ? metadata.built_area_km2.toFixed(2) : "132.13"} km²`}
+              icon={Building2}
+              accentColor="#8b5cf6"
+              isLoading={isLoadingStats}
+              isError={!backendConnected && !metadata}
+              errorMessage="Metadata offline"
+            />
 
-        <StatCard
-          title="Zonal Mean Surface Temp"
-          value={zonalStats ? zonalStats.mean.toFixed(2) : "43.14"}
-          unit="°C"
-          subtitle={zonalStats ? `Min: ${zonalStats.min.toFixed(1)}°C / Max: ${zonalStats.max.toFixed(1)}°C` : "Landsat ST_B10"}
-          icon={Flame}
-          accentColor="#f97316"
-          isLoading={isLoadingStats}
-          isError={!backendConnected && !zonalStats}
-          errorMessage="Statistics offline"
-        />
+            <StatCard
+              title={`Date LST (${selectedDate})`}
+              value={isLoadingStats ? "—" : zonalStats?.mean != null ? zonalStats.mean.toFixed(2) : (backendConnected ? "No Data" : "—")}
+              unit={zonalStats?.mean != null ? "°C" : ""}
+              subtitle={
+                zonalStats?.min != null && zonalStats?.max != null
+                  ? `${dateScopeLabel} · Min ${zonalStats.min.toFixed(1)}°C / Max ${zonalStats.max.toFixed(1)}°C`
+                  : `${dateScopeLabel} · 0 valid pixels`
+              }
+              icon={Flame}
+              accentColor="#f97316"
+              isLoading={isLoadingStats}
+              isError={!backendConnected && !zonalStats}
+              errorMessage="Statistics offline"
+            />
 
-        <StatCard
-          title="Hotspot Area"
-          value={hotspotStats ? hotspotStats.hotspot_area_km2.toFixed(2) : "34.54"}
-          unit="km²"
-          subtitle={hotspotStats ? `${hotspotStats.hotspot_percentage.toFixed(1)}% of valid domain` : "LST ≥ P80 reference"}
-          icon={ShieldCheck}
-          accentColor="#ef4444"
-          isLoading={isLoadingStats}
-          isError={!backendConnected && !hotspotStats}
-          errorMessage="Statistics offline"
-        />
+            <StatCard
+              title={`Date RF Hotspot (${selectedDate})`}
+              value={isLoadingStats ? "—" : hotspotStats?.hotspot_area_km2 != null ? hotspotStats.hotspot_area_km2.toFixed(2) : (backendConnected ? "No Data" : "—")}
+              unit={hotspotStats?.hotspot_area_km2 != null ? "km²" : ""}
+              subtitle={
+                hotspotStats
+                  ? `${dateScopeLabel} · ${hotspotStats.hotspot_percentage.toFixed(1)}% of built domain`
+                  : `${dateScopeLabel} · Unavailable for date`
+              }
+              icon={ShieldCheck}
+              accentColor="#ef4444"
+              isLoading={isLoadingStats}
+              isError={!backendConnected && !hotspotStats}
+              errorMessage="Statistics offline"
+            />
 
-        <StatCard
-          title="Locked Model F1-Score"
-          value={modelInfo ? (modelInfo.locked_test_metrics.f1_score * 100).toFixed(2) : "86.60"}
-          unit="%"
-          subtitle="100% spatially held-out test"
-          icon={Cpu}
-          accentColor="#19D3C5"
-          isError={!backendConnected && !modelInfo}
-          errorMessage="Telemetry offline"
-        />
-      </section>
+            <StatCard
+              title="RF F1: Test vs Transfer"
+              value={modelInfo ? (modelInfo.locked_test_metrics.f1_score * 100).toFixed(2) : "86.60"}
+              unit="% (2023)"
+              subtitle={
+                cityReport?.rf_historical_transfer_f1_pct != null
+                  ? `2024–26 Transfer F1: ${cityReport.rf_historical_transfer_f1_pct.toFixed(2)}% (Prec ${cityReport.rf_historical_precision_pct?.toFixed(1)}% · Rec ${cityReport.rf_historical_recall_pct?.toFixed(1)}%)`
+                  : "2023 10-block held-out test"
+              }
+              icon={Cpu}
+              accentColor="#19D3C5"
+              isError={!backendConnected && !modelInfo}
+              errorMessage="Telemetry offline"
+            />
+          </section>
+        );
+      })()}
+
+      {/* Phase 9 Executive Research Indicators */}
+      {cityReport && (
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="liquid-glass-slab rounded-2xl p-4 border border-white/14 space-y-1">
+            <span className="text-[10px] font-mono uppercase text-[#8291A8]">MCC Wards Analysed</span>
+            <div className="text-xl font-extrabold font-mono text-[#19D3C5]">{cityReport.wards_analysed} Wards</div>
+            <p className="text-[11px] text-[#94A3B8]">Primary municipal geography (86.32 km²)</p>
+          </div>
+          <div className="liquid-glass-slab rounded-2xl p-4 border border-white/14 space-y-1">
+            <span className="text-[10px] font-mono uppercase text-[#8291A8]">2024–2026 Historical Mean LST</span>
+            <div className="text-xl font-extrabold font-mono text-sky-300">
+              {cityReport.historical_adequate_mean_lst_celsius != null ? `${cityReport.historical_adequate_mean_lst_celsius.toFixed(2)} °C` : '—'}
+            </div>
+            <p className="text-[11px] text-[#94A3B8]">
+              Across {cityReport.historical_observations_adequate_coverage} adequate scenes (&ge;50% valid) of {cityReport.historical_observations_total} hist · {cityReport.reference_2023_observations} ref
+            </p>
+          </div>
+          <div className="liquid-glass-slab rounded-2xl p-4 border border-white/14 space-y-1">
+            <span className="text-[10px] font-mono uppercase text-[#8291A8]">Persistent Hotspot Area (2024–26)</span>
+            <div className="text-xl font-extrabold font-mono text-red-300">11.03 km² (8.37%)</div>
+            <p className="text-[11px] text-[#94A3B8]">12,608 built pixels (&ge;70% recurrence)</p>
+          </div>
+          <div className="liquid-glass-slab rounded-2xl p-4 border border-white/14 space-y-1">
+            <span className="text-[10px] font-mono uppercase text-[#8291A8]">Top Persistent Ward</span>
+            <div className="text-base font-extrabold text-orange-300 truncate">
+              Ward {cityReport.top_persistent_ward?.ward_no}: {cityReport.top_persistent_ward?.ward_name}
+            </div>
+            <p className="text-[11px] text-[#94A3B8]">
+              {cityReport.top_persistent_ward?.persistent_hotspot_pct.toFixed(2)}% persistent · Mean LST {cityReport.top_persistent_ward?.mean_lst_celsius.toFixed(2)}°C
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Main Split: Interactive AOI Map + Workflow Summary */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

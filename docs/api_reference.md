@@ -201,3 +201,157 @@
   ]
 }
 ```
+
+---
+
+## 5. Real Geospatial Point Pixel Query Endpoint
+
+### `GET /api/v1/query/point`
+- **Description**: Real-time raster pixel query sampling authoritative GeoTIFF rasters at coordinate `(lat, lng)` for a specified date and layer set.
+- **Parameters**:
+  - `lat` (float, required): Latitude in decimal degrees (EPSG:4326, $-90.0 \le \text{lat} \le 90.0$).
+  - `lng` (float, required): Longitude in decimal degrees (EPSG:4326, $-180.0 \le \text{lng} \le 180.0$).
+  - `date` (string, optional): Observation date (`YYYY-MM-DD`, e.g. `2023-04-01`). Defaults to first verified observation date.
+  - `layer` (string, optional): Layer ID (`lst`, `ndvi`, `ndbi`, `rf_prob`, `rf_class`, `persistence`, `gi_star`, `built_mask`, or `all`).
+  - `candidate` (bool, optional): Query candidate real Landsat rasters if true, production if false.
+- **Response `200 OK`**:
+```json
+{
+  "longitude": 76.655,
+  "latitude": 12.305,
+  "date": "2023-04-01",
+  "inside_study_area": true,
+  "layers": {
+    "lst": {
+      "layer": "lst",
+      "layer_name": "Land Surface Temperature (LST)",
+      "value": 43.15,
+      "unit": "°C",
+      "valid": true,
+      "status": "valid",
+      "explanation": "Land Surface Temperature: 43.15°C",
+      "raster_file": "lst_2023-04-01.tif",
+      "raster_crs": "EPSG:4326",
+      "pixel_row": 352,
+      "pixel_col": 389,
+      "projected_x": 76.655,
+      "projected_y": 12.305,
+      "pixel_center_lng": 76.654865,
+      "pixel_center_lat": 12.305135
+    }
+  },
+  "primary_sample": {
+    "layer": "lst",
+    "layer_name": "Land Surface Temperature (LST)",
+    "value": 43.15,
+    "unit": "°C",
+    "valid": true,
+    "status": "valid",
+    "explanation": "Land Surface Temperature: 43.15°C",
+    "raster_file": "lst_2023-04-01.tif",
+    "raster_crs": "EPSG:4326",
+    "pixel_row": 352,
+    "pixel_col": 389,
+    "projected_x": 76.655,
+    "projected_y": 12.305,
+    "pixel_center_lng": 76.654865,
+    "pixel_center_lat": 12.305135
+  }
+}
+```
+
+---
+
+## 4. Phase 4 Boundary Endpoints
+
+### `GET /api/v1/boundaries/wards`
+- **Description**: Returns all 65 Mysuru City Corporation (MCC) ward polygons as a GeoJSON FeatureCollection. Includes KGIS ward identifiers, ward names, computed areas, bounding boxes, and raster coverage status.
+- **Source**: Karnataka GIS (KGIS) via bharatlas.com / OpenCity. Licence: ODbL-1.0. Candidate dataset (research reference).
+- **Example Response `200 OK`**:
+```json
+{
+  "type": "FeatureCollection",
+  "ward_count": 65,
+  "total_area_km2": 86.5689,
+  "dataset_meta": {
+    "source": "Karnataka GIS (KGIS) via bharatlas.com / OpenCity",
+    "dataset_name": "wards_mysuru",
+    "licence": "ODbL-1.0 (Open Database Licence)",
+    "kgis_town_code": "2605",
+    "jurisdiction": "Mysuru City Corporation (MCC), Karnataka, India",
+    "status": "CANDIDATE — unverified against current official gazette. Research reference only."
+  },
+  "raster_extent": {
+    "west": 76.55,
+    "south": 12.20,
+    "east": 76.78,
+    "north": 12.40,
+    "crs": "EPSG:4326"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ward_no": "1",
+        "ward_id": 6354,
+        "ward_code": "2605001",
+        "ward_name": "Hebbalu Lakshmikanthanagar",
+        "lgd_code": 28806,
+        "area_km2": 1.4727,
+        "kgis_area_km2": 1.4682,
+        "bbox": [76.59868, 12.34287, 76.61899, 12.35503],
+        "pct_in_raster": 100.0,
+        "coverage_status": "fully_inside"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [...] }
+    }
+  ]
+}
+```
+
+### `GET /api/v1/boundaries/mcc`
+- **Description**: Returns the approximate spatial envelope of the Mysuru City Corporation derived from the 65 ward boundaries.
+- **Example Response `200 OK`**:
+```json
+{
+  "west": 76.598409,
+  "south": 12.253217,
+  "east": 76.70565,
+  "north": 12.35503,
+  "area_km2": 86.5689,
+  "ward_count": 65,
+  "dataset_meta": {...},
+  "raster_extent": {...}
+}
+```
+
+### `GET /api/v1/boundaries/ward-at-point`
+- **Description**: Point-in-polygon ray-casting query against all 65 MCC ward boundaries. Returns the enclosing ward or indicates that the point lies outside MCC (e.g. in the peri-urban research extension).
+- **Parameters**: `lat` (float, required), `lng` (float, required).
+- **Example Response `200 OK` (inside MCC)**:
+```json
+{
+  "latitude": 12.305,
+  "longitude": 76.655,
+  "inside_mcc": true,
+  "ward": {
+    "ward_no": "51",
+    "ward_id": 6454,
+    "ward_code": "2605051",
+    "ward_name": "Agrahara",
+    "area_km2": 1.9333,
+    "coverage_status": "fully_inside"
+  },
+  "dataset_meta": {...}
+}
+```
+- **Example Response `200 OK` (outside MCC / peri-urban extension)**:
+```json
+{
+  "latitude": 12.380,
+  "longitude": 76.650,
+  "inside_mcc": false,
+  "ward": null,
+  "dataset_meta": {...}
+}
+```

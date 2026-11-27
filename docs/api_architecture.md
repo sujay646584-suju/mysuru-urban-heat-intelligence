@@ -70,7 +70,65 @@ The backend service is built using **FastAPI** to provide high-performance, asyn
 
 ---
 
-### 2.3 Analytics & Zonal Statistics Endpoints
+### 2.3 Real Geospatial Point Pixel Query Endpoint
+
+#### `GET /api/v1/query/point`
+- **Description**: Performs on-the-fly geospatial coordinate sampling against authoritative GeoTIFF rasters using Rasterio, native CRS reprojection, and exact NoData sentinels.
+- **Parameters**:
+  - `lat` (float, required): Latitude in decimal degrees (EPSG:4326, $-90.0 \le \text{lat} \le 90.0$).
+  - `lng` (float, required): Longitude in decimal degrees (EPSG:4326, $-180.0 \le \text{lng} \le 180.0$).
+  - `date` (string, optional): Observation date (`YYYY-MM-DD`). Defaults to first verified observation date.
+  - `layer` (string, optional): Target layer (`lst`, `ndvi`, `ndbi`, `rf_prob`, `rf_class`, `persistence`, `gi_star`, `built_mask`, or `all`).
+  - `candidate` (bool, optional): Sample from candidate real Landsat rasters (`true`) or production rasters (`false`).
+- **Response `200 OK`**:
+```json
+{
+  "longitude": 76.655,
+  "latitude": 12.305,
+  "date": "2023-04-01",
+  "inside_study_area": true,
+  "layers": {
+    "lst": {
+      "layer": "lst",
+      "layer_name": "Land Surface Temperature (LST)",
+      "value": 43.15,
+      "unit": "°C",
+      "valid": true,
+      "status": "valid",
+      "explanation": "Land Surface Temperature: 43.15°C",
+      "raster_file": "lst_2023-04-01.tif",
+      "raster_crs": "EPSG:4326",
+      "pixel_row": 352,
+      "pixel_col": 389,
+      "projected_x": 76.655,
+      "projected_y": 12.305,
+      "pixel_center_lng": 76.654865,
+      "pixel_center_lat": 12.305135
+    }
+  },
+  "primary_sample": {
+    "layer": "lst",
+    "layer_name": "Land Surface Temperature (LST)",
+    "value": 43.15,
+    "unit": "°C",
+    "valid": true,
+    "status": "valid",
+    "explanation": "Land Surface Temperature: 43.15°C",
+    "raster_file": "lst_2023-04-01.tif",
+    "raster_crs": "EPSG:4326",
+    "pixel_row": 352,
+    "pixel_col": 389,
+    "projected_x": 76.655,
+    "projected_y": 12.305,
+    "pixel_center_lng": 76.654865,
+    "pixel_center_lat": 12.305135
+  }
+}
+```
+
+---
+
+### 2.4 Analytics & Zonal Statistics Endpoints
 
 #### `GET /api/v1/statistics/zonal`
 - **Parameters**: `date` (string, required), `layer` (string, required)

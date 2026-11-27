@@ -1,0 +1,28 @@
+{
+  "station_name": "Mysore (Crawford Hall / Saraswathipuram)",
+  "station_id": 43286,
+  "wmo_id": 43286,
+  "latitude": 12.3,
+  "longitude": 76.65,
+  "elevation_m": 767.0,
+  "district": "Mysuru",
+  "state": "Karnataka",
+  "distance_to_mcc_centroid_km": 0.42,
+  "distance_to_aoi_centroid_km": 1.25,
+  "agency": "India Meteorological Department (IMD), Ministry of Earth Sciences",
+  "source_data_access": "IMD Pune National Data Centre (NDC) / Custom Observation Service",
+  "license": "Government of India Open Data / IMD Data Policy",
+  "daily_observations_downloaded": false,
+  "provenance_note": "Reference station metadata only. Actual historical daily continuous ground observations (760 days) were not acquired from IMD Pune NDC due to data purchase / restricted programmatic access constraints; regional gridded reanalysis (ERA5-Land IST) and satellite-derived weather (NASA POWER) are utilized for daily meteorological context.",
+  "climate_normals_summary": {
+    "hottest_month": "April (Normal Max 35.0°C)",
+    "coolest_month": "December (Normal Min 16.5°C)",
+    "annual_rainfall_mm": 798.2,
+    "monsoon_months": [
+      "June",
+      "July",
+      "August",
+      "September"
+    ]
+  }
+}

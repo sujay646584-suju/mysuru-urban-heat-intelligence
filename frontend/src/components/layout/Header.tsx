@@ -10,7 +10,12 @@ import {
   Activity,
   GitCommit,
   Menu,
-  X
+  X,
+  Award,
+  Calendar,
+  Compass,
+  FileText,
+  BookOpen
 } from 'lucide-react';
 
 export const Header: React.FC = () => {
@@ -44,19 +49,24 @@ export const Header: React.FC = () => {
 
   const isHome = location.pathname === '/' || location.pathname === '';
 
-  // Six primary analytical destinations in prioritized order
+  // Primary analytical destinations in prioritized order
   const primaryNavLinks = [
     { to: '/overview', label: 'Overview', icon: Layers },
-    { to: '/lst', label: 'LST Explorer', icon: Flame },
-    { to: '/hotspots', label: 'ML Hotspots', icon: ShieldCheck },
-    { to: '/indices', label: 'NDVI / NDBI', icon: Activity },
+    { to: '/lst', label: 'LST', icon: Flame },
+    { to: '/hotspots', label: 'Hotspots', icon: ShieldCheck },
+    { to: '/indices', label: 'Indices', icon: Activity },
     { to: '/persistence', label: 'Persistence', icon: GitCommit },
-    { to: '/clusters', label: 'Gi* Clusters', icon: BarChart2 },
+    { to: '/clusters', label: 'Gi*', icon: BarChart2 },
+    { to: '/wards', label: 'Wards', icon: Award },
+    { to: '/temporal', label: 'Temporal', icon: Calendar },
+    { to: '/planning', label: 'Planning', icon: Compass },
+    { to: '/reports', label: 'Reports', icon: FileText },
+    { to: '/methodology', label: 'Methods', icon: BookOpen },
   ] as const;
 
   return (
     <>
-      <header className="h-14 bg-[#030611]/80 backdrop-blur-2xl border-b border-white/12 px-3 md:px-5 flex items-center justify-between z-40 shrink-0 select-none shadow-[0_4px_30px_rgba(0,0,0,0.6)] relative">
+      <header className="h-14 bg-[#030611]/80 backdrop-blur-2xl border-b border-white/12 px-3 md:px-5 flex items-center justify-between z-40 shrink-0 select-none shadow-[0_4px_30px_rgba(0,0,0,0.6)] relative print:hidden">
         {/* Brand & Left Identity (Links to Home) */}
         <div className="flex items-center space-x-2.5 sm:space-x-3">
           <Link
@@ -70,14 +80,14 @@ export const Header: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="text-xs sm:text-sm font-bold tracking-tight text-[#F5F7FB] group-hover:text-[#19D3C5] transition-colors">
+                <h1 className="text-xs sm:text-sm font-bold tracking-tight text-[#F5F7FB] group-hover:text-[#19D3C5] transition-colors whitespace-nowrap">
                   THERMAL INTELLIGENCE
                 </h1>
-                <span className="hidden xs:inline-block text-[10px] font-mono font-semibold uppercase px-1.5 py-0.2 rounded-md bg-white/[0.06] text-[#19D3C5] border border-[#19D3C5]/30 shadow-2xs">
+                <span className="hidden 2xl:inline-block text-[10px] font-mono font-semibold uppercase px-1.5 py-0.2 rounded-md bg-white/[0.06] text-[#19D3C5] border border-[#19D3C5]/30 shadow-2xs">
                   LOCKED
                 </span>
               </div>
-              <p className="text-[11px] hidden sm:flex items-center space-x-1.5">
+              <p className="text-[11px] hidden 2xl:flex items-center space-x-1.5">
                 <MapPin className="w-3 h-3 text-[#19D3C5] inline" />
                 <span className="text-[#A8B5C9] font-medium">
                   Mysuru, Karnataka
@@ -94,7 +104,7 @@ export const Header: React.FC = () => {
         {/* Desktop Primary Navigation Links (Only on analytical pages) */}
         {!isHome && (
           <nav
-            className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 liquid-glass-pill p-1 rounded-xl shadow-lg border border-white/15"
+            className="hidden xl:flex items-center space-x-0.5 2xl:space-x-1 liquid-glass-pill p-1 rounded-xl shadow-lg border border-white/15"
             aria-label="Primary Navigation"
           >
             {primaryNavLinks.map((tab) => {
@@ -104,7 +114,7 @@ export const Header: React.FC = () => {
                   key={tab.to}
                   to={tab.to}
                   className={({ isActive }) =>
-                    `flex items-center space-x-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    `flex items-center space-x-1 px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-medium transition-all whitespace-nowrap ${
                       isActive
                         ? 'bg-[#19D3C5]/15 text-[#19D3C5] border border-[#19D3C5]/50 font-semibold shadow-[0_0_12px_rgba(25,211,197,0.2)]'
                         : 'text-[#A8B5C9] hover:text-[#F5F7FB] hover:bg-white/[0.06] border border-transparent'
@@ -171,7 +181,7 @@ export const Header: React.FC = () => {
           {!isHome && (
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 rounded-lg text-[#A8B5C9] hover:text-[#F5F7FB] liquid-glass-chip focus-visible:ring-2 focus-visible:ring-[#19D3C5] focus-visible:outline-hidden transition-colors cursor-pointer"
+              className="xl:hidden p-1.5 rounded-lg text-[#A8B5C9] hover:text-[#F5F7FB] liquid-glass-chip focus-visible:ring-2 focus-visible:ring-[#19D3C5] focus-visible:outline-hidden transition-colors cursor-pointer"
               title={mobileMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}

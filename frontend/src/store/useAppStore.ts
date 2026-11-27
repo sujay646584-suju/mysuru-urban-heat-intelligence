@@ -8,10 +8,19 @@ import {
   HotspotStatisticsResponse,
   PersistenceStatisticsResponse,
   GiStarStatisticsResponse,
-  ToastMessage
+  PointQueryResponse,
+  WardsGeoJSONResponse,
+  MCCBoundaryResponse,
+  WardFeatureProperties,
+  ToastMessage,
+  WardClimateIntelligenceProfile,
+  WardTimeseriesRecord
 } from '../types';
 import { OBSERVATION_DATES } from '../config/constants';
 import { api, ApiError } from '../services/api';
+
+// Request sequence counter to prevent stale asynchronous race conditions
+let selectedPointReqSeq = 0;
 
 interface AppState {
   // UI State
@@ -19,9 +28,12 @@ interface AppState {
   activeLayer: LayerType;
   layerOpacity: number;
   showAOIBoundary: boolean;
+  showWardBoundaries: boolean;
+  showMCCBoundary: boolean;
   activeTab: 'overview' | 'thermal' | 'ml' | 'environment' | 'persistence' | 'clusters' | 'methodology';
   hoveredCoordinates: { lat: number; lng: number } | null;
   selectedLocation: { lat: number; lng: number } | null;
+  hoveredWard: WardFeatureProperties | null;
   isMethodologyModalOpen: boolean;
   isSidebarOpen: boolean;
   isAnalyticsOpen: boolean;
@@ -33,6 +45,7 @@ interface AppState {
   backendConnected: boolean;
   isLoadingMetadata: boolean;
   isLoadingStats: boolean;
+  isLoadingWards: boolean;
   apiError: string | null;
 
   // API Data Products
@@ -43,12 +56,30 @@ interface AppState {
   hotspotStats: HotspotStatisticsResponse | null;
   persistenceStats: PersistenceStatisticsResponse | null;
   giStarStats: GiStarStatisticsResponse | null;
+  wardGeoJSON: WardsGeoJSONResponse | null;
+  mccBoundaryGeoJSON: MCCBoundaryResponse | null;
+
+  // Point Query State (Phase 2 API → Phase 3 panel)
+  selectedPointData: PointQueryResponse | null;
+  isLoadingPointQuery: boolean;
+  pointQueryError: string | null;
+
+  // Phase 8: MCC Ward Climate Intelligence State
+  selectedWardNo: number | null;
+  selectedWardProfile: WardClimateIntelligenceProfile | null;
+  selectedWardTimeseries: WardTimeseriesRecord[] | null;
+  isLoadingWardProfile: boolean;
+  wardProfileError: string | null;
+  isWardPanelOpen: boolean;
 
   // UI & Toast Actions
   setSelectedDate: (date: string) => void;
   setActiveLayer: (layer: LayerType) => void;
   setLayerOpacity: (opacity: number) => void;
   setShowAOIBoundary: (show: boolean) => void;
+  setShowWardBoundaries: (show: boolean) => void;
+  setShowMCCBoundary: (show: boolean) => void;
+  setHoveredWard: (ward: WardFeatureProperties | null) => void;
   setActiveTab: (tab: AppState['activeTab']) => void;
   setHoveredCoordinates: (coords: { lat: number; lng: number } | null) => void;
   setSelectedLocation: (coords: { lat: number; lng: number } | null) => void;
@@ -59,10 +90,15 @@ interface AppState {
   toggleAnalytics: () => void;
   addToast: (toast: Omit<ToastMessage, 'id'>) => void;
   removeToast: (id: string) => void;
+  querySelectedPoint: (coords: { lat: number; lng: number }) => Promise<void>;
+  clearSelectedLocation: () => void;
+  selectWard: (wardNo: number) => Promise<void>;
+  closeWardPanel: () => void;
 
   // Integration & Recovery Actions
   fetchInitialData: () => Promise<void>;
   fetchLayerStats: () => Promise<void>;
+  fetchWardBoundaries: () => Promise<void>;
   checkServerRecovery: () => Promise<void>;
 }
 
@@ -72,9 +108,12 @@ export const useAppStore = create<AppState>((set, get) => ({
   activeLayer: 'lst',
   layerOpacity: 0.85,
   showAOIBoundary: true,
+  showWardBoundaries: true,
+  showMCCBoundary: true,
   activeTab: 'overview',
   hoveredCoordinates: null,
   selectedLocation: null,
+  hoveredWard: null,
   isMethodologyModalOpen: false,
   isSidebarOpen: typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
   isAnalyticsOpen: typeof window !== 'undefined' ? window.innerWidth >= 1280 : true,
@@ -86,6 +125,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   backendConnected: false,
   isLoadingMetadata: false,
   isLoadingStats: false,
+  isLoadingWards: false,
   apiError: null,
 
   metadata: null,
@@ -95,6 +135,21 @@ export const useAppStore = create<AppState>((set, get) => ({
   hotspotStats: null,
   persistenceStats: null,
   giStarStats: null,
+  wardGeoJSON: null,
+  mccBoundaryGeoJSON: null,
+
+  // Point Query Defaults
+  selectedPointData: null,
+  isLoadingPointQuery: false,
+  pointQueryError: null,
+
+  // Phase 8: Ward Climate Intelligence Defaults
+  selectedWardNo: null,
+  selectedWardProfile: null,
+  selectedWardTimeseries: null,
+  isLoadingWardProfile: false,
+  wardProfileError: null,
+  isWardPanelOpen: false,
 
   // Toast Actions
   addToast: (toast) => {
@@ -122,8 +177,10 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   // Setters
   setSelectedDate: (date) => {
-    set({ selectedDate: date });
+    set({ selectedDate: date, zonalStats: null, hotspotStats: null });
     get().fetchLayerStats();
+    const loc = get().selectedLocation;
+    if (loc && get().backendConnected) get().querySelectedPoint(loc);
   },
   setActiveLayer: (layer) => {
     const currentTab = get().activeTab;
@@ -153,9 +210,14 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     set({ activeLayer: layer, activeTab: targetTab });
     get().fetchLayerStats();
+    const loc = get().selectedLocation;
+    if (loc && get().backendConnected) get().querySelectedPoint(loc);
   },
   setLayerOpacity: (opacity) => set({ layerOpacity: opacity }),
   setShowAOIBoundary: (show) => set({ showAOIBoundary: show }),
+  setShowWardBoundaries: (show) => set({ showWardBoundaries: show }),
+  setShowMCCBoundary: (show) => set({ showMCCBoundary: show }),
+  setHoveredWard: (ward) => set({ hoveredWard: ward }),
   setActiveTab: (tab) => {
     if (tab === 'methodology') {
       set({ isMethodologyModalOpen: true });
@@ -190,12 +252,102 @@ export const useAppStore = create<AppState>((set, get) => ({
     get().fetchLayerStats();
   },
   setHoveredCoordinates: (coords) => set({ hoveredCoordinates: coords }),
-  setSelectedLocation: (coords) => set({ selectedLocation: coords }),
+  setSelectedLocation: (coords) => {
+    set((state) => ({
+      selectedLocation: coords,
+      selectedPointData: null,
+      pointQueryError: null,
+      isWardPanelOpen: coords ? false : state.isWardPanelOpen,
+    }));
+    if (coords && get().backendConnected) {
+      get().querySelectedPoint(coords);
+    }
+  },
   setIsMethodologyModalOpen: (open) => set({ isMethodologyModalOpen: open }),
   setIsSidebarOpen: (open) => set({ isSidebarOpen: open }),
   setIsAnalyticsOpen: (open) => set({ isAnalyticsOpen: open }),
   toggleSidebar: () => set((state) => ({ isSidebarOpen: !state.isSidebarOpen })),
   toggleAnalytics: () => set((state) => ({ isAnalyticsOpen: !state.isAnalyticsOpen })),
+
+  // Clear pinned location and all associated query state
+  clearSelectedLocation: () => set({
+    selectedLocation: null,
+    selectedPointData: null,
+    pointQueryError: null,
+    isLoadingPointQuery: false,
+  }),
+
+  // Phase 8: Select an MCC Ward and load its full Climate Intelligence Profile
+  selectWard: async (wardNo: number) => {
+    set({
+      selectedWardNo: wardNo,
+      isWardPanelOpen: true,
+      isLoadingWardProfile: true,
+      wardProfileError: null,
+      selectedWardProfile: null,
+      selectedWardTimeseries: null,
+      selectedLocation: null,
+      selectedPointData: null,
+      pointQueryError: null,
+      isLoadingPointQuery: false,
+    });
+    try {
+      const [profileRes, timeseriesRes] = await Promise.all([
+        api.getWardProfile(wardNo),
+        api.getWardTimeseries(wardNo).catch((e) => {
+          console.warn("Failed to load ward timeseries:", e);
+          return null;
+        }),
+      ]);
+      set({
+        selectedWardProfile: profileRes,
+        selectedWardTimeseries: timeseriesRes?.timeseries || null,
+        isLoadingWardProfile: false,
+        wardProfileError: null,
+      });
+    } catch (err: any) {
+      console.error("Failed to load ward profile:", err);
+      const msg = err instanceof ApiError ? err.userMessage : `Failed to load intelligence profile for Ward ${wardNo}.`;
+      set({
+        isLoadingWardProfile: false,
+        wardProfileError: msg,
+      });
+      get().addToast({
+        type: 'error',
+        title: 'Ward Intelligence Error',
+        message: msg,
+      });
+    }
+  },
+
+  closeWardPanel: () => set({
+    isWardPanelOpen: false,
+    selectedWardNo: null,
+    selectedWardProfile: null,
+    selectedWardTimeseries: null,
+    wardProfileError: null,
+    isLoadingWardProfile: false,
+  }),
+
+  // Query the backend point-pixel API for the pinned location (Phase 2 endpoint)
+  querySelectedPoint: async (coords) => {
+    const mySeq = ++selectedPointReqSeq;
+    const { selectedDate, activeLayer, backendConnected } = get();
+    if (!backendConnected) return;
+
+    set({ isLoadingPointQuery: true, pointQueryError: null });
+    try {
+      const isDateDependent = ['lst', 'ndvi', 'ndbi', 'rf_prob', 'rf_class'].includes(activeLayer);
+      const dateParam = isDateDependent ? selectedDate : undefined;
+      const result = await api.queryPoint(coords.lat, coords.lng, dateParam);
+      if (mySeq !== selectedPointReqSeq) return; // stale response guard
+      set({ selectedPointData: result, isLoadingPointQuery: false, pointQueryError: null });
+    } catch (err: any) {
+      if (mySeq !== selectedPointReqSeq) return;
+      const msg = err instanceof ApiError ? err.userMessage : 'Point query failed. Check backend connection.';
+      set({ isLoadingPointQuery: false, pointQueryError: msg, selectedPointData: null });
+    }
+  },
 
   // Fetch initial project metadata, dates, and locked model specs
   fetchInitialData: async () => {
@@ -216,8 +368,11 @@ export const useAppStore = create<AppState>((set, get) => ({
         apiError: null,
       });
 
-      // Fetch layer stats after initial metadata
-      await get().fetchLayerStats();
+      // Fetch layer stats and ward boundaries after initial metadata
+      await Promise.all([
+        get().fetchLayerStats(),
+        get().fetchWardBoundaries(),
+      ]);
     } catch (err: any) {
       const userMessage = err instanceof ApiError ? err.userMessage : 'Analysis server is offline. Start the FastAPI backend to continue.';
       console.warn("Backend API unavailable. Application operating in disconnected state.", err);
@@ -277,8 +432,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       ]);
 
       set((state) => ({
-        zonalStats: zonalRes || (state.zonalStats?.layer === activeLayer ? state.zonalStats : null),
-        hotspotStats: hotspotRes || state.hotspotStats,
+        zonalStats: zonalRes,
+        hotspotStats: hotspotRes,
         persistenceStats: persistenceRes || state.persistenceStats,
         giStarStats: giStarRes || state.giStarStats,
         isLoadingStats: false,
@@ -288,6 +443,36 @@ export const useAppStore = create<AppState>((set, get) => ({
       const msg = err instanceof ApiError ? err.userMessage : "Unable to load statistics for the selected layer.";
       addToast({ type: 'error', title: 'Statistics Request Error', message: msg });
       set({ isLoadingStats: false });
+    }
+  },
+
+  // Fetch MCC 65-Ward GeoJSON boundary data and dissolved outer perimeter (Phase 4)
+  fetchWardBoundaries: async () => {
+    const { backendConnected, wardGeoJSON, mccBoundaryGeoJSON } = get();
+    if (!backendConnected) return;
+    if (wardGeoJSON && mccBoundaryGeoJSON) return;
+
+    set({ isLoadingWards: true });
+    try {
+      const [wardsRes, mccRes] = await Promise.all([
+        wardGeoJSON ? Promise.resolve(wardGeoJSON) : api.getWardBoundaries().catch((err) => {
+          console.warn("Failed to load MCC ward boundaries:", err);
+          return null;
+        }),
+        mccBoundaryGeoJSON ? Promise.resolve(mccBoundaryGeoJSON) : api.getMCCBoundary().catch((err) => {
+          console.warn("Failed to load MCC dissolved outer boundary:", err);
+          return null;
+        }),
+      ]);
+
+      set({
+        wardGeoJSON: wardsRes || wardGeoJSON,
+        mccBoundaryGeoJSON: mccRes || mccBoundaryGeoJSON,
+        isLoadingWards: false,
+      });
+    } catch (err: any) {
+      console.warn("Failed to load MCC boundaries:", err);
+      set({ isLoadingWards: false });
     }
   },
 

@@ -5,7 +5,7 @@ import { ToastContainer } from '../common/ToastContainer';
 
 export const AppLayout: React.FC = () => {
   return (
-    <div className="flex flex-col h-screen w-screen space-cinematic-bg text-[#F5F7FB] overflow-hidden font-sans relative selection:bg-[#19D3C5]/20 selection:text-[#19D3C5]">
+    <div className="flex flex-col h-screen w-screen space-cinematic-bg text-[#F5F7FB] overflow-hidden font-sans relative selection:bg-[#19D3C5]/20 selection:text-[#19D3C5] print:h-auto print:w-auto print:overflow-visible print:bg-white print:bg-none print:text-black">
       {/* Global Atmospheric Cyan & Amber Cosmic Lighting (Visible behind all translucent glass surfaces) */}
       <div
         className="absolute top-0 right-10 w-[600px] h-[600px] lg:w-[900px] lg:h-[900px] pointer-events-none opacity-30 blur-3xl rounded-full z-0"
@@ -33,7 +33,7 @@ export const AppLayout: React.FC = () => {
       <Header />
 
       {/* Main Route Content Viewport */}
-      <div className="flex-1 h-[calc(100vh-3.5rem)] w-full overflow-hidden relative z-10">
+      <div className="flex-1 h-[calc(100vh-3.5rem)] w-full overflow-hidden relative z-10 print:h-auto print:overflow-visible">
         <Outlet />
       </div>
 
