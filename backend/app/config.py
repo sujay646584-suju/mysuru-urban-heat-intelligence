@@ -68,10 +68,20 @@ OBSERVATION_DATES = [
     "2023-05-27"
 ]
 
-# CORS Origins (configurable via environment variable, comma-separated)
+# CORS Origins (configurable via environment variable, comma-separated; normalized without trailing slashes or wildcards)
+def _parse_cors_origins(raw: str) -> list[str]:
+    origins: list[str] = []
+    for item in raw.split(","):
+        cleaned = item.strip().rstrip("/")
+        if cleaned and cleaned != "*" and cleaned not in origins:
+            origins.append(cleaned)
+    return origins
+
+
 _cors_env = os.getenv("CORS_ORIGINS", "").strip()
-if _cors_env:
-    CORS_ORIGINS = [origin.strip() for origin in _cors_env.split(",") if origin.strip()]
+_parsed_cors = _parse_cors_origins(_cors_env) if _cors_env else []
+if _parsed_cors:
+    CORS_ORIGINS = _parsed_cors
 else:
     CORS_ORIGINS = [
         "http://localhost:5173",

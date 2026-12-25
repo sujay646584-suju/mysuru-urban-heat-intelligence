@@ -1,0 +1,21 @@
+# Render Blueprint Specification — Mysuru Urban Heat Intelligence API
+# Repository: https://github.com/sujay646584-suju/mysuru-urban-heat-intelligence
+# Deployment Branch: sujay/mysuru-area-analysis
+
+services:
+  - type: web
+    name: mysuru-urban-heat-api
+    runtime: python
+    plan: free
+    branch: sujay/mysuru-area-analysis
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: USE_CANDIDATE_DATA
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false

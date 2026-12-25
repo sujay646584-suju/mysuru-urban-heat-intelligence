@@ -293,7 +293,7 @@ export const SelectedLocationPanel: React.FC = () => {
             <AlertTriangle className="w-3 h-3 shrink-0" />
             Backend Offline
           </div>
-          <p className="leading-relaxed">Start the FastAPI server at http://127.0.0.1:8000 to enable pixel inspection.</p>
+          <p className="leading-relaxed">The analysis server may be waking up or temporarily unavailable. Please wait a moment and try clicking the map again.</p>
         </div>
       ) : isLoadingPointQuery ? (
         <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center gap-2 text-[10.5px] text-[#8291A8]">

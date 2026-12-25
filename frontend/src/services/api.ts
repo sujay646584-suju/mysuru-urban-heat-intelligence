@@ -33,7 +33,7 @@ import {
 } from '../types';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
-const REQUEST_TIMEOUT_MS = 10000; // 10s timeout for geospatial API calls
+const REQUEST_TIMEOUT_MS = 60000; // 60s timeout to accommodate Render Free cold starts
 
 export class ApiError extends Error {
   public statusCode?: number;
@@ -110,14 +110,14 @@ class ApiService {
       if (error.name === 'AbortError') {
         throw new ApiError('Request timed out', {
           isTimeout: true,
-          userMessage: 'Request timed out. Please try again.',
+          userMessage: 'The analysis server took too long to respond (it may be waking up from sleep). Please wait a moment and try again.',
         });
       }
 
       console.warn(`Network/API error fetching from ${url}:`, error);
       throw new ApiError('Network connection failed', {
         isNetworkError: true,
-        userMessage: 'Analysis server is offline or unreachable. Ensure FastAPI backend is running.',
+        userMessage: 'The analysis server is currently waking up or temporarily unreachable. Please retry in a few seconds.',
       });
     }
   }
